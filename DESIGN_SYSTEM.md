@@ -25,6 +25,11 @@
      - [Apple 人机界面指南（中文总览）](https://developer.apple.com/cn/design/human-interface-guidelines/)
      - [Apple HIG · 菜单与操作（Menus and Actions）](https://developer.apple.com/cn/design/human-interface-guidelines/menus-and-actions)
      - [Apple Design Resources（官方设计资源与规范）](https://developer.apple.com/design/resources/)
+   - **Apple Liquid Glass「两层模型」硬约束**（吸收自 `apple-design-skill` & `platform-design-skills/macos`）：
+     1. **严禁玻璃叠玻璃**：**内容层**（正文、设置卡片、列表行、图表）使用标准实色/微透表面，**绝不用 Liquid Glass**；**功能层**（浮动顶栏、侧边栏、胶囊控制条、弹窗/菜单）才使用 Liquid Glass，并配合滚动边缘虚化渐隐（Scroll Edge Effect）。
+     2. **Regular vs Clear 两档分工**：文字多的侧栏/弹窗用 `Regular`（`20–40px` 模糊 + `60–80%` 填充）；仅压在照片/视频等富媒体上时用 `Clear`（`8–16px` 模糊 + 亮底加 `35%` 暗色遮罩）。
+     3. **Electron 原生材质优先**：桌面端（如手写白板、蓝四叶草）优先启用 Electron macOS `vibrancy` / Windows `backgroundMaterial` 原生窗口材质，再叠加 Webview CSS 兜底。
+     4. **macOS 菜单与快捷键纪律**：所有交互元素补齐右键上下文菜单；标准快捷键统一为 `Cmd+,`（设置）、`Cmd+W`（关窗）、`Cmd+F`/`⌘K`（搜索）、`Cmd+Z`（撤销）。
 
 ### 0.2 三级体量分层落地矩阵（硬规则）
 
