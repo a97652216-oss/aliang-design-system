@@ -1921,10 +1921,6 @@ body { background:radial-gradient(ellipse at 12% 12%,#8eafd0 0,transparent 55%),
       applyPreset(pool[Math.floor(Math.random() * pool.length)]);
     });
   }
-    root.setAttribute('data-brand', brand);
-    try { localStorage.setItem('al.ds.brand', brand); } catch (e) {}
-    syncThemeControls();
-  }
 
   $$('[data-set-theme]').forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.setTheme)));
   $$('[data-set-material]').forEach(b => b.addEventListener('click', () => applyMaterial(b.dataset.setMaterial)));
