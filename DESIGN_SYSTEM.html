@@ -1219,12 +1219,36 @@ body { background:radial-gradient(ellipse at 14% 16%,var(--al-aurora-a,rgba(142,
 [data-theme="light"] body { background:radial-gradient(ellipse at 14% 16%,var(--al-aurora-a,rgba(142,175,208,.45)) 0,transparent 56%),radial-gradient(ellipse at 86% 82%,var(--al-aurora-b,rgba(180,149,183,.42)) 0,transparent 58%),linear-gradient(140deg,#8ca3c8,#9cbcc6 50%,#a39cc2); }
 .native-window { position:fixed; inset:34px; border-radius:18px; overflow:hidden; border:1px solid rgba(255,255,255,.22); box-shadow:0 40px 100px rgba(6,8,16,.58),0 0 0 1px rgba(255,255,255,.06),inset 0 1px 0 rgba(255,255,255,.24); transition:box-shadow var(--al-dur-color,450ms) var(--al-ease-out); }
 .aurora-canvas { display:none; }
-.app-topbar { z-index:40; position:absolute; inset:0 0 auto; height:64px; background:transparent; border:0; backdrop-filter:none; -webkit-backdrop-filter:none; padding:0 24px; justify-content:flex-start; gap:0; }
-.app-topbar::before { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(to right,var(--al-window-sidebar) 232px,var(--al-window-main) 232px); backdrop-filter:var(--al-window-sidebar-filter); -webkit-backdrop-filter:var(--al-window-sidebar-filter); }
+.app-topbar { z-index:40; position:absolute; inset:0 0 auto; height:64px; background:transparent; border:0; backdrop-filter:none; -webkit-backdrop-filter:none; padding:0 24px; justify-content:flex-start; gap:0; pointer-events:none; }
+.app-topbar > * { pointer-events:auto; }
+.app-topbar::before { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(to bottom, var(--al-window-main) 0%, rgba(24,25,30,0.42) 65%, transparent 100%); backdrop-filter:blur(22px) saturate(180%); -webkit-backdrop-filter:blur(22px) saturate(180%); mask-image:linear-gradient(to bottom,#000 68%,transparent); -webkit-mask-image:linear-gradient(to bottom,#000 68%,transparent); }
+[data-theme="light"] .app-topbar::before { background:linear-gradient(to bottom, var(--al-window-main) 0%, rgba(250,251,255,0.52) 65%, transparent 100%); }
 .traffic-lights { display:flex; gap:8px; width:208px; flex-shrink:0; }
 .traffic-lights i { width:12px; height:12px; border-radius:50%; background:#ff5f57; box-shadow:inset 0 0 0 1px #0002; }.traffic-lights i:nth-child(2){background:#febc2e}.traffic-lights i:nth-child(3){background:#28c840}
-.title-navigation { display:flex; gap:16px; align-items:center; }.title-navigation strong {font-size:14px;font-weight:600}.nav-capsule{display:flex;background:var(--al-accent-soft);border-radius:9px}.nav-capsule button{background:none;border:0;color:var(--al-text-secondary);width:32px;height:30px;font-size:24px;cursor:pointer}.nav-capsule button+button{border-left:1px solid var(--al-border-hairline)}
-.app-topbar > .icon-pill-btn {margin-left:auto;background:transparent;border:0}
+.title-navigation { display:flex; gap:14px; align-items:center; }.title-navigation strong {font-size:15px;font-weight:600}.nav-capsule{display:flex;border-radius:999px;padding:2px;background:linear-gradient(155deg,rgba(255,255,255,.18),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 4px 16px rgba(0,0,0,.18)}.nav-capsule button{background:none;border:0;color:var(--al-text-primary);width:32px;height:28px;font-size:18px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.nav-capsule button+button{border-left:1px solid rgba(255,255,255,.14)}
+[data-theme="light"] .nav-capsule{background:linear-gradient(155deg,rgba(255,255,255,.82),rgba(255,255,255,.52));border-color:rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,0 4px 14px rgba(17,19,23,.08)}
+[data-theme="light"] .nav-capsule button+button{border-left-color:rgba(17,19,23,.1)}
+.app-topbar > .icon-pill-btn {margin-left:auto;border-radius:999px;padding:6px 14px;background:linear-gradient(155deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.34)}
+[data-theme="light"] .app-topbar > .icon-pill-btn{background:linear-gradient(155deg,rgba(255,255,255,.8),rgba(255,255,255,.5));border-color:rgba(255,255,255,.9)}
+/* macOS Tahoe Appearance Thumbnails & Color Swatch Dots */
+.mac-thumbs{display:flex;gap:14px;align-items:flex-start}
+.mac-thumb{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer;color:var(--al-text-secondary);font-size:12px}
+.mac-thumb-box{width:68px;height:46px;border-radius:10px;padding:4px;border:2px solid transparent;position:relative;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.22);transition:transform 140ms var(--al-ease-out),border-color 140ms var(--al-ease-out)}
+.mac-thumb[aria-pressed="true"] .mac-thumb-box{border-color:var(--al-accent)}
+.mac-thumb[aria-pressed="true"]{color:var(--al-text-primary);font-weight:600}
+.mac-thumb-box.is-light{background:linear-gradient(135deg,#8ec5fc,#e0c3fc)}
+.mac-thumb-box.is-dark{background:linear-gradient(135deg,#0f172a,#1e1b4b)}
+.mac-thumb-box.is-auto{background:linear-gradient(90deg,#8ec5fc 50%,#0f172a 50%)}
+.mac-thumb-win{width:100%;height:100%;border-radius:6px;background:rgba(255,255,255,.88);display:flex;flex-direction:column;justify-content:flex-end;padding:4px}
+.mac-thumb-box.is-dark .mac-thumb-win{background:rgba(24,25,32,.9)}
+.mac-thumb-box.is-auto .mac-thumb-win{background:linear-gradient(90deg,rgba(255,255,255,.88) 50%,rgba(24,25,32,.9) 50%)}
+.mac-thumb-dots{display:flex;gap:3px}.mac-thumb-dots i{width:4px;height:4px;border-radius:50%;display:block;background:#ff5f57}.mac-thumb-dots i:nth-child(2){background:#febc2e}.mac-thumb-dots i:nth-child(3){background:#28c840}
+.mac-color-dots{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mac-color-dot{width:24px;height:24px;border-radius:50%;border:2px solid transparent;cursor:pointer;position:relative;transition:transform 140ms var(--al-ease-out);box-shadow:inset 0 1px 2px rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.22)}
+.mac-color-dot:hover{transform:scale(1.1)}
+.mac-color-dot[aria-pressed="true"]{box-shadow:0 0 0 2px var(--al-bg-card),0 0 0 4px var(--al-accent)}
+.mac-color-dot.is-multi{background:conic-gradient(#ff3b30,#ff9500,#ffcc00,#34c759,#00c7be,#007aff,#af52de,#ff2d55,#ff3b30)}
+.mac-glass-slider{width:220px;accent-color:var(--al-accent);cursor:pointer}
 .app-shell {height:100%;min-height:0;padding-top:64px;overflow:auto;align-items:flex-start;scroll-behavior:smooth;}
 .app-sidebar {position:sticky;top:0;left:auto;bottom:auto;height:calc(100%);flex:0 0 232px;background:var(--al-window-sidebar);backdrop-filter:var(--al-window-sidebar-filter);-webkit-backdrop-filter:var(--al-window-sidebar-filter);border:0;padding:16px 14px;}
 .app-main {margin-left:0;padding:32px 40px 100px;background:var(--al-window-main);backdrop-filter:var(--al-window-main-filter);-webkit-backdrop-filter:var(--al-window-main-filter);min-height:100%;}
@@ -1347,7 +1371,42 @@ body { background:radial-gradient(ellipse at 14% 16%,var(--al-aurora-a,rgba(142,
         <button type="button" class="brand-dot" data-set-brand="meda" aria-pressed="false" style="background:#3B82F6" title="曜石蓝（MEDA 黑四叶草）"></button>
       </div>
 
-</div></div><div class="v3-grid"><div><div class="v3-settings"><div class="al-settings-row"><span class="al-badge al-badge-soft" style="--badge-color:#7399ef" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z"/></svg></span><div class="al-settings-copy"><strong>外观</strong><small>柔和深石板 · 默认深色</small></div><button class="al-ghost" data-set-theme="light">切换浅色</button></div><div class="al-settings-row"><span class="al-badge al-badge-soft" style="--badge-color:#ba88df" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg></span><div class="al-settings-copy"><strong>浮层材质</strong><small>32px 模糊与内侧微高光</small></div><button class="al-ghost" data-set-material="glass">通透玻璃</button></div><div class="al-settings-row"><span class="al-badge al-badge-soft" style="--badge-color:#55b99c" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14M15 9h3M15 13h3"/></svg></span><div class="al-settings-copy"><strong>低频模块</strong><small>用不上的功能可以收起</small></div><button class="al-ghost" id="v3-module" aria-pressed="true">已启用</button></div><div class="al-settings-row" style="flex-wrap:wrap"><span class="al-badge al-badge-soft" style="--badge-color:var(--al-accent)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span><div class="al-settings-copy"><strong>配色风格包</strong><small id="v3-preset-label">默认科技蓝 · 可任选 8 套或随机切换</small></div><button class="al-ghost" id="v3-preset-random" type="button">随机配色</button><div id="v3-preset-list" style="display:flex;flex-wrap:wrap;gap:8px;width:100%;padding-left:44px;margin-top:6px"><button type="button" class="al-ghost" data-set-preset="" aria-pressed="true" style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;font-size:12px"><i style="width:8px;height:8px;border-radius:50%;background:#0A84FF"></i>默认</button><button type="button" class="al-ghost" data-set-preset="ember-hollow" aria-pressed="false" style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;font-size:12px"><i style="width:8px;height:8px;border-radius:50%;background:#F4B62A"></i>琥珀余烬</button><button type="button" class="al-ghost" data-set-preset="foil-ledger" aria-pressed="false" style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;font-size:12px"><i style="width:8px;height:8px;border-radius:50%;background:#52D3B8"></i>箔金青碧</button><button type="button" class="al-ghost" data-set-preset="limelit-loom" aria-pressed="false" style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;font-size:12px"><i style="width:8px;height:8px;border-radius:50%;background:#C9F53D"></i>青柠织机</button><button type="button" class="al-ghost" data-set-preset="midnight-flyer" aria-pressed="false" style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;font-size:12px"><i style="width:8px;height:8px;border-radius:50%;background:#5B8CFF"></i>午夜海报</button><button type="button" class="al-ghost" data-set-preset="moss-podium" aria-pressed="false" style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;font-size:12px"><i style="width:8px;height:8px;border-radius:50%;background:#4BE38A"></i>苔原绿</button><button type="button" class="al-ghost" data-set-preset="riso-tillback" aria-pressed="false" style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;font-size:12px"><i style="width:8px;height:8px;border-radius:50%;background:#34D399"></i>孔版印艺</button><button type="button" class="al-ghost" data-set-preset="stompbox-gig" aria-pressed="false" style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;font-size:12px"><i style="width:8px;height:8px;border-radius:50%;background:#FF6B4A"></i>效果器红</button><button type="button" class="al-ghost" data-set-preset="wobble-drops" aria-pressed="false" style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;font-size:12px"><i style="width:8px;height:8px;border-radius:50%;background:#F59E0B"></i>柔墨手帐</button></div></div></div><div class="v3-choices" aria-label="布局选择"><button class="al-choice" aria-pressed="true">舒展布局<small>适合日常创作与阅读</small></button><button class="al-choice" aria-pressed="false">紧凑布局<small>适合信息密集的工作台</small></button></div></div><div class="v3-stage"><div class="al-glass v3-glass"><strong>真正的磨砂浮窗</strong><p>背后的色带经过模糊仍可感知。<br>blur(32px) · saturate(1.8)</p><span style="font-size:12px;color:#dfdfe8">对照：下方为未经过滤的背景</span></div></div></div></section>
+</div></div><div class="v3-grid"><div><div class="v3-settings">
+  <div class="al-settings-row" style="align-items:center;justify-content:space-between">
+    <div class="al-settings-copy"><strong>外观</strong><small>Mac 原生外观模式 · 浅色 / 深色 / 自动</small></div>
+    <div class="mac-thumbs" role="group" aria-label="外观缩略图">
+      <button type="button" class="mac-thumb" data-set-theme="light" aria-pressed="false"><span class="mac-thumb-box is-light"><span class="mac-thumb-win"><span class="mac-thumb-dots"><i></i><i></i><i></i></span></span></span><span>浅色</span></button>
+      <button type="button" class="mac-thumb" data-set-theme="dark" aria-pressed="true"><span class="mac-thumb-box is-dark"><span class="mac-thumb-win"><span class="mac-thumb-dots"><i></i><i></i><i></i></span></span></span><span>深色</span></button>
+      <button type="button" class="mac-thumb" data-set-theme="system" aria-pressed="false"><span class="mac-thumb-box is-auto"><span class="mac-thumb-win"><span class="mac-thumb-dots"><i></i><i></i><i></i></span></span></span><span>自动</span></button>
+    </div>
+  </div>
+  <div class="al-settings-row">
+    <span class="al-badge al-badge-soft" style="--badge-color:#ba88df" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg></span>
+    <div class="al-settings-copy"><strong>Liquid Glass 透度</strong><small id="v3-glass-label">通透折射 ↔ 色调磨砂（实时调节窗体与浮层）</small></div>
+    <input type="range" min="0" max="100" value="35" id="v3-glass-slider" class="mac-glass-slider" aria-label="Liquid Glass 透明度">
+  </div>
+  <div class="al-settings-row" style="flex-wrap:wrap">
+    <span class="al-badge al-badge-soft" style="--badge-color:var(--al-accent)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span>
+    <div class="al-settings-copy"><strong>主题配色（Stringers 8 套 + 随机）</strong><small id="v3-preset-label">默认科技蓝 · 点击色点切换，点多色圆环随机换一套</small></div>
+    <div id="v3-preset-list" class="mac-color-dots" style="width:100%;padding-left:44px;margin-top:6px">
+      <button type="button" class="mac-color-dot is-multi" id="v3-preset-random" title="多色 · 随机切换一套风格"></button>
+      <button type="button" class="mac-color-dot" data-set-preset="" aria-pressed="true" style="background:#0A84FF" title="默认科技蓝"></button>
+      <button type="button" class="mac-color-dot" data-set-preset="ember-hollow" aria-pressed="false" style="background:#F4B62A" title="琥珀余烬 (Ember Hollow)"></button>
+      <button type="button" class="mac-color-dot" data-set-preset="foil-ledger" aria-pressed="false" style="background:#52D3B8" title="箔金青碧 (Foil Ledger)"></button>
+      <button type="button" class="mac-color-dot" data-set-preset="limelit-loom" aria-pressed="false" style="background:#C9F53D" title="青柠织机 (Limelit Loom)"></button>
+      <button type="button" class="mac-color-dot" data-set-preset="midnight-flyer" aria-pressed="false" style="background:#5B8CFF" title="午夜海报 (Midnight Flyer)"></button>
+      <button type="button" class="mac-color-dot" data-set-preset="moss-podium" aria-pressed="false" style="background:#4BE38A" title="苔原绿 (Moss Podium)"></button>
+      <button type="button" class="mac-color-dot" data-set-preset="riso-tillback" aria-pressed="false" style="background:#34D399" title="孔版印艺 (Riso Tillback)"></button>
+      <button type="button" class="mac-color-dot" data-set-preset="stompbox-gig" aria-pressed="false" style="background:#FF6B4A" title="效果器红 (Stompbox Gig)"></button>
+      <button type="button" class="mac-color-dot" data-set-preset="wobble-drops" aria-pressed="false" style="background:#F59E0B" title="柔墨手帐 (Wobble Drops)"></button>
+    </div>
+  </div>
+  <div class="al-settings-row">
+    <span class="al-badge al-badge-soft" style="--badge-color:#55b99c" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14M15 9h3M15 13h3"/></svg></span>
+    <div class="al-settings-copy"><strong>低频模块</strong><small>用不上的功能可以收起</small></div>
+    <button class="al-ghost" id="v3-module" aria-pressed="true">已启用</button>
+  </div>
+</div><div class="v3-choices" aria-label="布局选择"><button class="al-choice" aria-pressed="true">舒展布局<small>适合日常创作与阅读</small></button><button class="al-choice" aria-pressed="false">紧凑布局<small>适合信息密集的工作台</small></button></div></div><div class="v3-stage"><div class="al-glass v3-glass"><strong>真正的磨砂浮窗</strong><p>背后的色带经过模糊仍可感知。<br>blur(32px) · saturate(1.8)</p><span style="font-size:12px;color:#dfdfe8">对照：下方为未经过滤的背景</span></div></div></div></section>
         <!-- §0 Principles + L1/L2/L3 Tier Matrix -->
         <section class="ds-section" id="sec-principles">
           <div class="ds-section-head">
@@ -1940,6 +1999,20 @@ body { background:radial-gradient(ellipse at 14% 16%,var(--al-aurora-a,rgba(142,
     renderSwatches();
   }
   $$('[data-set-preset]').forEach(b => b.addEventListener('click', () => applyPreset(b.dataset.setPreset || '')));
+  const glassSlider = $('#v3-glass-slider');
+  if (glassSlider) {
+    const updateGlass = (val) => {
+      const t = Number(val) / 100;
+      const isLight = root.getAttribute('data-theme') === 'light';
+      const sideA = (0.42 + t * 0.44).toFixed(2);
+      const mainA = (0.58 + t * 0.34).toFixed(2);
+      const blurPx = Math.round(18 + (1 - t) * 26);
+      root.style.setProperty('--al-window-sidebar', isLight ? `rgba(235,239,248,${sideA})` : `rgba(34,36,44,${sideA})`);
+      root.style.setProperty('--al-window-main', isLight ? `rgba(250,251,255,${mainA})` : `rgba(24,25,30,${mainA})`);
+      root.style.setProperty('--al-window-sidebar-filter', `blur(${blurPx}px) saturate(180%)`);
+    };
+    glassSlider.addEventListener('input', (e) => updateGlass(e.target.value));
+  }
   const btnRandPreset = $('#v3-preset-random');
   if (btnRandPreset) {
     const keys = Object.keys(PRESET_NAMES).filter(Boolean);
