@@ -1,5 +1,5 @@
 /* ============================================================================
-   阿良统一设计语言规范 · 通用样式底座（Aliang Unified Design Tokens v3.0）
+   阿良统一设计语言规范 · 通用样式底座（Aliang Unified Design Tokens v3.1）
    ----------------------------------------------------------------------------
    真相源文档：./DESIGN_SYSTEM.md
    可视化演示：./DESIGN_SYSTEM.html
@@ -87,6 +87,10 @@
   --al-dur-page: 320ms;
   --al-dur-pop: 360ms;
   --al-dur-color: 450ms;      /* 仅用于氛围/字色过渡，不阻塞交互 */
+  --al-dur-press-spring: 120ms; /* 极短按压回弹（校准自 Stringers SPRING_PRESS） */
+  --al-dur-settle: 420ms;     /* 卡片倾斜/翻转归位（轻微超调 1.020） */
+  --al-dur-depth: 480ms;      /* 数值滚动/等宽切换临界阻尼（零超调） */
+  --al-dur-hold: 1800ms;      /* 长按确认/进度蓄力，不阻断交互 */
 
   /* 三次缓出 EaseOut: 1 - (1 - t)^3 */
   --al-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -121,6 +125,22 @@
     --al-ease-smooth: linear(
       0, 0.118, 0.368, 0.641, 0.851, 0.976, 1.028, 1.031, 1.016, 1.004,
       0.999, 0.999, 1
+    );
+    /* 极短按压回弹（ζ=0.85 形状，时长压至 120ms） */
+    --al-ease-press: linear(
+      0, 0.2183, 0.5471, 0.7864, 0.9195, 0.98, 1.0016, 1.0063,
+      1.0052, 1.0031, 1.0015, 1.0006, 1
+    );
+    /* 卡片轻回弹归位（ζ=0.78，峰值 1.020） */
+    --al-ease-settle: linear(
+      0, 0.225, 0.5726, 0.8248, 0.9578, 1.0094, 1.0199, 1.0185,
+      1.0118, 1.0056, 1.0019, 1.0002, 0.9998, 1
+    );
+    /* 数值滚动临界阻尼（ζ=1.0 零超调防抖动） */
+    --al-ease-depth: linear(
+      0, 0.0667, 0.2048, 0.3577, 0.4991, 0.6189, 0.7154, 0.7905,
+      0.8475, 0.89, 0.9213, 0.9441, 0.9605, 0.9722, 0.9805,
+      0.9864, 0.9905, 0.9934, 0.9955, 0.9969, 0.9978, 0.9985, 0.999, 1
     );
   }
 }
@@ -831,11 +851,11 @@ body {
   }
 }
 
-/* v3.0 Obsidian Dark defaults; explicit light/system override only. */
+/* v3.1 Obsidian Dark defaults; explicit light/system override only. */
 :root:not([data-theme="light"]):not([data-theme="system"]), [data-theme="dark"] {
   color-scheme: dark;
 
-  --al-bg-page: #050505;
+  --al-bg-page: #202127;
   --al-bg-sidebar: #141519;
   --al-bg-topbar: rgba(28, 28, 30, 0.80);
   --al-bg-card: rgba(255,255,255,0.055);
@@ -894,7 +914,7 @@ body {
 @media (prefers-color-scheme: dark) { :root[data-theme="system"] {
   color-scheme: dark;
 
-  --al-bg-page: #050505;
+  --al-bg-page: #202127;
   --al-bg-sidebar: #141519;
   --al-bg-topbar: rgba(28, 28, 30, 0.80);
   --al-bg-card: rgba(255,255,255,0.055);
@@ -1016,7 +1036,7 @@ body {
   --al-aurora-c: rgba(244, 199, 106, 0.10);
 }}
 
-/* v3.0 structural glass and colored icon badges */
+/* v3.1 structural glass and colored icon badges */
 :root { --al-glass-blur:30px; --al-glass-saturate:1.5; }
 .al-glass, .al-sidebar, .al-floating, .al-context-menu, .al-toolbox, .al-share-panel {
  background:var(--al-glass-bg); border:1px solid var(--al-glass-border);
@@ -1037,3 +1057,14 @@ body {
 .al-ghost { border:1px solid var(--al-border-hairline); border-radius:999px; background:transparent; color:var(--al-text-primary); padding:8px 14px; cursor:pointer; }
 :where(button,a):focus-visible { outline:2px solid var(--al-accent); outline-offset:3px; }
 @supports not (backdrop-filter:blur(24px)) { .al-glass,.al-sidebar,.al-floating,.al-context-menu,.al-toolbox,.al-share-panel { background:var(--al-bg-sunk); } }
+
+
+/* v3.1 integrated native window — desktop is visible behind every shell pane. */
+:root { --al-window-sidebar:rgba(34,36,44,.58); --al-window-main:rgba(24,25,30,.78); --al-window-popup:rgba(38,40,48,.62); --al-window-sidebar-filter:blur(40px) saturate(180%); --al-window-main-filter:blur(36px); --al-window-popup-filter:blur(32px) saturate(180%); }
+[data-theme="light"] { --al-window-sidebar:rgba(235,239,248,.58); --al-window-main:rgba(250,251,255,.78); --al-window-popup:rgba(250,252,255,.70); }
+
+/* Shell surfaces stay translucent in both card material modes. */
+.al-sidebar {background:var(--al-window-sidebar);backdrop-filter:var(--al-window-sidebar-filter);-webkit-backdrop-filter:var(--al-window-sidebar-filter)}
+.al-window-main {background:var(--al-window-main);backdrop-filter:var(--al-window-main-filter);-webkit-backdrop-filter:var(--al-window-main-filter)}
+.al-floating,.al-context-menu,.al-toolbox,.al-share-panel {background:var(--al-window-popup);backdrop-filter:var(--al-window-popup-filter);-webkit-backdrop-filter:var(--al-window-popup-filter);box-shadow:var(--al-glass-highlight),var(--al-shadow-md)}
+@media(prefers-reduced-transparency:reduce){.al-sidebar,.al-window-main,.al-floating,.al-context-menu,.al-toolbox,.al-share-panel{background:var(--al-bg-card);backdrop-filter:none;-webkit-backdrop-filter:none}}
