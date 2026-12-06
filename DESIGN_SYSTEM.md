@@ -30,6 +30,7 @@
      2. **Regular vs Clear 两档分工**：文字多的侧栏/弹窗用 `Regular`（`20–40px` 模糊 + `60–80%` 填充）；仅压在照片/视频等富媒体上时用 `Clear`（`8–16px` 模糊 + 亮底加 `35%` 暗色遮罩）。
      3. **Electron 原生材质优先**：桌面端（如手写白板、蓝四叶草）优先启用 Electron macOS `vibrancy` / Windows `backgroundMaterial` 原生窗口材质，再叠加 Webview CSS 兜底。
      4. **macOS 菜单与快捷键纪律**：所有交互元素补齐右键上下文菜单；标准快捷键统一为 `Cmd+,`（设置）、`Cmd+W`（关窗）、`Cmd+F`/`⌘K`（搜索）、`Cmd+Z`（撤销）。
+     5. **跨平台窗口控制跟随宿主系统**：macOS 窗口控制（红黄绿灯）在**左上角**；Windows 窗口控制（最小化/最大化/关闭）必须在**右上角**；Electron 优先使用系统原生 `titleBarOverlay` 自动适配，**严禁在 Windows 版左上角硬画 macOS 红黄绿灯**。
 
 ### 0.2 三级体量分层落地矩阵（硬规则）
 

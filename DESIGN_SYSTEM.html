@@ -1243,6 +1243,22 @@ body { background:radial-gradient(ellipse at 14% 16%,var(--al-aurora-a,rgba(142,
 .mac-thumb-box.is-dark .mac-thumb-win{background:rgba(24,25,32,.9)}
 .mac-thumb-box.is-auto .mac-thumb-win{background:linear-gradient(90deg,rgba(255,255,255,.88) 50%,rgba(24,25,32,.9) 50%)}
 .mac-thumb-dots{display:flex;gap:3px}.mac-thumb-dots i{width:4px;height:4px;border-radius:50%;display:block;background:#ff5f57}.mac-thumb-dots i:nth-child(2){background:#febc2e}.mac-thumb-dots i:nth-child(3){background:#28c840}
+.win-controls{display:none;margin-left:12px;gap:2px;align-items:center}
+.win-controls button{width:34px;height:28px;border:0;background:transparent;color:var(--al-text-secondary);border-radius:6px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.win-controls button:hover{background:rgba(255,255,255,.1);color:var(--al-text-primary)}
+.win-controls button.is-close:hover{background:#e81123;color:#fff}
+[data-os="windows"] .traffic-lights{display:none}
+[data-os="windows"] .win-controls{display:inline-flex}
+.motion-extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+@media(max-width:800px){.motion-extras{grid-template-columns:1fr}}
+.hold-btn{position:relative;overflow:hidden;border:1px solid var(--al-border-hairline);background:var(--al-bg-sunk);color:var(--al-text-primary);border-radius:999px;padding:9px 18px;font-size:13px;font-weight:500;cursor:pointer;user-select:none}
+.hold-btn-fill{position:absolute;inset:0 auto 0 0;width:0%;background:var(--al-accent-soft);border-right:2px solid var(--al-accent);transition:width 180ms var(--al-ease-out);pointer-events:none}
+.hold-btn.is-holding .hold-btn-fill{width:100%;transition:width var(--al-dur-hold,1800ms) linear}
+.hold-btn.is-done{border-color:var(--al-status-ok);color:var(--al-status-ok)}
+.settle-card{padding:14px 16px;border-radius:14px;border:1px solid var(--al-border-hairline);background:var(--al-bg-sunk);cursor:pointer;transition:transform var(--al-dur-settle,420ms) var(--al-ease-settle,cubic-bezier(0.22,1.18,0.36,1)),border-color 180ms}
+.settle-card.is-kicked{transform:translateY(-4px) scale(1.02);border-color:var(--al-accent-border)}
+.celebrate-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--al-status-ok-soft);color:var(--al-status-ok);font-size:12.5px;font-weight:600;transition:transform var(--al-dur-pop,360ms) var(--al-ease-pop,cubic-bezier(0.22,1.18,0.36,1))}
+.celebrate-badge.is-pop{transform:scale(1.12)}
 .mac-color-dots{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .mac-color-dot{width:24px;height:24px;border-radius:50%;border:2px solid transparent;cursor:pointer;position:relative;transition:transform 140ms var(--al-ease-out);box-shadow:inset 0 1px 2px rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.22)}
 .mac-color-dot:hover{transform:scale(1.1)}
@@ -1278,6 +1294,7 @@ body { background:radial-gradient(ellipse at 14% 16%,var(--al-aurora-a,rgba(142,
       <button type="button" class="icon-pill-btn" id="btnPalette" title="快捷键直达搜索 (⌘K)">
         <span>搜索</span><kbd class="al-kbd">⌘K</kbd>
       </button>
+      <div class="win-controls" aria-label="Windows 窗体控制"><button type="button" title="最小化">—</button><button type="button" title="最大化">□</button><button type="button" class="is-close" title="关闭">✕</button></div>
   </header>
 
   <div class="app-shell">
@@ -1400,6 +1417,11 @@ body { background:radial-gradient(ellipse at 14% 16%,var(--al-aurora-a,rgba(142,
       <button type="button" class="mac-color-dot" data-set-preset="stompbox-gig" aria-pressed="false" style="background:#FF6B4A" title="效果器红 (Stompbox Gig)"></button>
       <button type="button" class="mac-color-dot" data-set-preset="wobble-drops" aria-pressed="false" style="background:#F59E0B" title="柔墨手帐 (Wobble Drops)"></button>
     </div>
+  </div>
+  <div class="al-settings-row">
+    <span class="al-badge al-badge-soft" style="--badge-color:#64748B" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg></span>
+    <div class="al-settings-copy"><strong>窗口控制位置</strong><small>严格跟随宿主系统（macOS 左上 · Windows 右上）</small></div>
+    <div class="seg" role="group" aria-label="窗口控制平台"><button type="button" data-set-os="mac" aria-pressed="true">macOS 左上</button><button type="button" data-set-os="windows" aria-pressed="false">Windows 右上</button></div>
   </div>
   <div class="al-settings-row">
     <span class="al-badge al-badge-soft" style="--badge-color:#55b99c" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14M15 9h3M15 13h3"/></svg></span>
@@ -1685,6 +1707,23 @@ body { background:radial-gradient(ellipse at 14% 16%,var(--al-aurora-a,rgba(142,
             </div>
             <div class="pop-demo-stage">
               <div class="pop-demo-pill" id="popDemoPill">浮层面板 · 点击左侧体验进出对比</div>
+            </div>
+          </div>
+
+          <div class="motion-extras">
+            <div class="al-card">
+              <strong style="font-size:14px">长按蓄力确认（Hold-to-Confirm · 1800ms）</strong>
+              <p style="margin:6px 0 12px;font-size:12.5px;color:var(--al-text-secondary)">借鉴 Stringers 防误触交互：按住充能、松手瞬间回弹取消，适合删除/覆盖等危险操作。</p>
+              <button type="button" class="hold-btn" id="btnHoldConfirm"><span class="hold-btn-fill"></span><span style="position:relative" id="holdLabel">长按 1.8s 确认操作</span></button>
+            </div>
+            <div class="al-card">
+              <strong style="font-size:14px">卡片轻弹归位 & 完成态弹跳（Settle + Pop）</strong>
+              <p style="margin:6px 0 12px;font-size:12.5px;color:var(--al-text-secondary)">使用 <code class="al-num">--al-ease-settle (420ms)</code> 与 <code class="al-num">--al-ease-pop (360ms)</code>。</p>
+              <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+                <div class="settle-card" id="settleDemoCard"><strong style="font-size:13px">点我轻弹归位</strong></div>
+                <button type="button" class="al-ghost" id="btnCelebrate">触发完成反馈</button>
+                <span class="celebrate-badge" id="celebrateBadge">✓ 已同步</span>
+              </div>
             </div>
           </div>
         </section>
@@ -1999,6 +2038,55 @@ body { background:radial-gradient(ellipse at 14% 16%,var(--al-aurora-a,rgba(142,
     renderSwatches();
   }
   $$('[data-set-preset]').forEach(b => b.addEventListener('click', () => applyPreset(b.dataset.setPreset || '')));
+  const osModeInit = navigator.platform && navigator.platform.toLowerCase().includes('win') ? 'windows' : 'mac';
+  function applyOS(os) {
+    root.setAttribute('data-os', os);
+    $$('[data-set-os]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setOs === os)));
+  }
+  applyOS(osModeInit);
+  $$('[data-set-os]').forEach(b => b.addEventListener('click', () => applyOS(b.dataset.setOs)));
+
+  const holdBtn = $('#btnHoldConfirm');
+  if (holdBtn) {
+    let holdTimer = null;
+    const lbl = $('#holdLabel');
+    const startHold = () => {
+      holdBtn.classList.remove('is-done');
+      holdBtn.classList.add('is-holding');
+      lbl.textContent = '继续按住确认中…';
+      holdTimer = setTimeout(() => {
+        holdBtn.classList.remove('is-holding');
+        holdBtn.classList.add('is-done');
+        lbl.textContent = '✓ 已确认执行';
+      }, 1800);
+    };
+    const cancelHold = () => {
+      clearTimeout(holdTimer);
+      if (!holdBtn.classList.contains('is-done')) {
+        holdBtn.classList.remove('is-holding');
+        lbl.textContent = '长按 1.8s 确认操作';
+      }
+    };
+    holdBtn.addEventListener('pointerdown', startHold);
+    holdBtn.addEventListener('pointerup', cancelHold);
+    holdBtn.addEventListener('pointerleave', cancelHold);
+  }
+  const settleCard = $('#settleDemoCard');
+  if (settleCard) {
+    settleCard.addEventListener('click', () => {
+      settleCard.classList.add('is-kicked');
+      setTimeout(() => settleCard.classList.remove('is-kicked'), 220);
+    });
+  }
+  const btnCelebrate = $('#btnCelebrate');
+  const celebrateBadge = $('#celebrateBadge');
+  if (btnCelebrate && celebrateBadge) {
+    btnCelebrate.addEventListener('click', () => {
+      celebrateBadge.classList.add('is-pop');
+      setTimeout(() => celebrateBadge.classList.remove('is-pop'), 260);
+    });
+  }
+
   const glassSlider = $('#v3-glass-slider');
   if (glassSlider) {
     const updateGlass = (val) => {
