@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>阿良统一设计语言规范 · Aliang Design System v2.0</title>
+<title>阿良统一设计语言规范 · Aliang Design System v3.0</title>
 <script>
 (() => {
   try {
@@ -18,223 +18,6 @@
 })();
 </script>
 <style>
-/* ============================================================================
-   Aliang Unified Design Tokens v2.0 (1:1 Parity with design-tokens.css)
-   ============================================================================ */
-:root {
-  --al-font-sans: "MiSans", -apple-system, BlinkMacSystemFont, "SF Pro Text",
-    "SF Pro Display", "PingFang SC", "Segoe UI Variable Text", "Hiragino Sans GB",
-    "Microsoft YaHei", system-ui, sans-serif;
-  --al-font-mono: "SF Mono", ui-monospace, SFMono-Regular, "Cascadia Mono",
-    Menlo, Consolas, monospace;
-
-  --al-fw-regular: 400;
-  --al-fw-medium: 500;
-  --al-fw-semibold: 600;
-
-  --al-fs-large-title: 30px;  --al-lh-large-title: 38px;
-  --al-fs-title: 20px;        --al-lh-title: 26px;
-  --al-fs-subtitle: 15px;     --al-lh-subtitle: 22px;
-  --al-fs-row: 15px;          --al-lh-row: 21px;
-  --al-fs-body: 14px;         --al-lh-body: 20px;
-  --al-fs-panel: 13.5px;      --al-lh-panel: 19px;
-  --al-fs-note: 13px;         --al-lh-note: 19px;
-  --al-fs-section: 13px;      --al-lh-section: 18px;
-  --al-fs-footnote: 12px;     --al-lh-footnote: 16px;
-  --al-fs-caption: 11.5px;    --al-lh-caption: 15px;
-
-  --al-space-2xs: 4px;
-  --al-space-xs: 8px;
-  --al-space-s: 10px;
-  --al-space-m: 12px;
-  --al-space-l: 14px;
-  --al-space-xl: 16px;
-  --al-space-2xl: 24px;
-
-  --al-r-bar: 30px;
-  --al-r-panel: 24px;
-  --al-r-widget: 22px;
-  --al-r-card: 16px;
-  --al-r-module: 14px;
-  --al-r-control: 10px;
-  --al-r-chip: 8px;
-  --al-r-min: 6px;
-  --al-r-pill: 9999px;
-
-  --al-topbar-h: 56px;
-  --al-sidebar-w: 232px;
-
-  --al-dur-press: 90ms;
-  --al-dur-hover-in: 115ms;
-  --al-dur-exit-fade: 120ms;
-  --al-dur-exit-scale: 130ms;
-  --al-dur-fade-in: 160ms;
-  --al-dur-hover-out: 210ms;
-  --al-dur-page: 320ms;
-  --al-dur-pop: 360ms;
-  --al-dur-color: 450ms;
-
-  --al-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --al-ease-exit: cubic-bezier(0.4, 0, 1, 1);
-  --al-ease-back: cubic-bezier(0.34, 1.32, 0.64, 1);
-  --al-ease-pop: cubic-bezier(0.22, 1.18, 0.36, 1);
-}
-
-@supports (animation-timing-function: linear(0, 1)) {
-  :root {
-    --al-ease-pop: linear(
-      0, 0.145, 0.454, 0.774, 0.996, 1.084, 1.073, 1.031, 0.999, 0.989,
-      0.993, 0.999, 1.001, 1
-    );
-  }
-}
-
-[data-theme="light"] {
-  color-scheme: light;
-  --al-bg-page: #F5F5F7;
-  --al-bg-sidebar: #ECECEF;
-  --al-bg-topbar: rgba(245, 245, 247, 0.84);
-  --al-bg-card: #FFFFFF;
-  --al-bg-card-hover: #FAFAFC;
-  --al-bg-fill: #E5E5EA;
-  --al-bg-fill-hover: #DCDCE2;
-  --al-bg-sunk: #EFEFF2;
-  --al-bg-overlay: rgba(17, 19, 23, 0.38);
-
-  --al-border-hairline: rgba(17, 19, 23, 0.09);
-  --al-border-strong: rgba(17, 19, 23, 0.16);
-  --al-border-card: rgba(17, 19, 23, 0.08);
-  --al-divider: rgba(17, 19, 23, 0.10);
-
-  --al-text-primary: #111317;
-  --al-text-secondary: rgba(17, 19, 23, 0.68);
-  --al-text-muted: rgba(17, 19, 23, 0.52);
-  --al-text-on-accent: #FFFFFF;
-
-  --al-accent: #007AFF;
-  --al-accent-hover: #0066D6;
-  --al-accent-soft: rgba(0, 122, 255, 0.11);
-  --al-accent-border: rgba(0, 122, 255, 0.30);
-  --al-focus-ring: 0 0 0 3px rgba(0, 122, 255, 0.28);
-
-  --al-status-ok: #1E9E46;
-  --al-status-ok-soft: rgba(30, 158, 70, 0.12);
-  --al-status-warn: #B86E00;
-  --al-status-warn-soft: rgba(184, 110, 0, 0.12);
-  --al-status-err: #E0352B;
-  --al-status-err-soft: rgba(224, 53, 43, 0.11);
-
-  --al-glass-bg: rgba(255, 255, 255, 0.76);
-  --al-glass-bg-strong: rgba(255, 255, 255, 0.86);
-  --al-glass-border: rgba(255, 255, 255, 0.72);
-  --al-glass-outer-stroke: rgba(17, 19, 23, 0.09);
-  --al-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.88), inset 0 -1px 0 rgba(17, 19, 23, 0.05);
-  --al-glass-blur: 22px;
-  --al-glass-saturate: 1.35;
-  --al-text-halo: 0 0 10px rgba(255, 255, 255, 0.55), 0 1px 2px rgba(255, 255, 255, 0.35);
-
-  --al-shadow-sm: 0 1px 3px rgba(17, 19, 23, 0.05);
-  --al-shadow-md: 0 10px 28px rgba(17, 19, 23, 0.08);
-  --al-shadow-lg: 0 22px 54px rgba(17, 19, 23, 0.14);
-
-  --al-aurora-a: rgba(10, 132, 255, 0.16);
-  --al-aurora-b: rgba(175, 118, 255, 0.14);
-  --al-aurora-c: rgba(244, 199, 106, 0.16);
-}
-
-[data-theme="dark"] {
-  color-scheme: dark;
-  --al-bg-page: #1C1C1E;
-  --al-bg-sidebar: #161618;
-  --al-bg-topbar: rgba(24, 24, 26, 0.80);
-  --al-bg-card: #2C2C2E;
-  --al-bg-card-hover: #333336;
-  --al-bg-fill: #3A3A3C;
-  --al-bg-fill-hover: #46464A;
-  --al-bg-sunk: #222224;
-  --al-bg-overlay: rgba(0, 0, 0, 0.62);
-
-  --al-border-hairline: rgba(255, 255, 255, 0.10);
-  --al-border-strong: rgba(255, 255, 255, 0.18);
-  --al-border-card: rgba(255, 255, 255, 0.08);
-  --al-divider: rgba(255, 255, 255, 0.10);
-
-  --al-text-primary: rgba(245, 245, 247, 0.96);
-  --al-text-secondary: rgba(245, 245, 247, 0.72);
-  --al-text-muted: rgba(245, 245, 247, 0.54);
-  --al-text-on-accent: #FFFFFF;
-
-  --al-accent: #0A84FF;
-  --al-accent-hover: #3B9EFF;
-  --al-accent-soft: rgba(10, 132, 255, 0.18);
-  --al-accent-border: rgba(10, 132, 255, 0.44);
-  --al-focus-ring: 0 0 0 3px rgba(10, 132, 255, 0.36);
-
-  --al-status-ok: #30D158;
-  --al-status-ok-soft: rgba(48, 209, 88, 0.16);
-  --al-status-warn: #FF9F0A;
-  --al-status-warn-soft: rgba(255, 159, 10, 0.16);
-  --al-status-err: #FF453A;
-  --al-status-err-soft: rgba(255, 69, 58, 0.16);
-
-  --al-glass-bg: rgba(44, 44, 48, 0.60);
-  --al-glass-bg-strong: rgba(26, 26, 30, 0.76);
-  --al-glass-border: rgba(255, 255, 255, 0.16);
-  --al-glass-outer-stroke: rgba(0, 0, 0, 0.38);
-  --al-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(0, 0, 0, 0.28);
-  --al-glass-blur: 24px;
-  --al-glass-saturate: 1.45;
-  --al-text-halo: 0 1px 6px rgba(0, 0, 0, 0.44), 0 0 2px rgba(0, 0, 0, 0.32);
-
-  --al-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
-  --al-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.36);
-  --al-shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.56);
-
-  --al-aurora-a: rgba(106, 167, 255, 0.24);
-  --al-aurora-b: rgba(245, 168, 255, 0.18);
-  --al-aurora-c: rgba(244, 199, 106, 0.14);
-}
-
-/* Brand overrides */
-[data-brand="koda"][data-theme="light"] {
-  --al-accent: #059669; --al-accent-hover: #047857;
-  --al-accent-soft: rgba(5, 150, 105, 0.12); --al-accent-border: rgba(5, 150, 105, 0.34);
-  --al-focus-ring: 0 0 0 3px rgba(5, 150, 105, 0.28); --al-text-on-accent: #FFFFFF;
-}
-[data-brand="koda"][data-theme="dark"] {
-  --al-accent: #10B981; --al-accent-hover: #34D399;
-  --al-accent-soft: rgba(16, 185, 129, 0.18); --al-accent-border: rgba(16, 185, 129, 0.42);
-  --al-focus-ring: 0 0 0 3px rgba(16, 185, 129, 0.34); --al-text-on-accent: #03261C;
-}
-[data-brand="meda"][data-theme="light"] {
-  --al-accent: #2563EB; --al-accent-hover: #1D4ED8;
-  --al-accent-soft: rgba(37, 99, 235, 0.12); --al-accent-border: rgba(37, 99, 235, 0.32);
-  --al-focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.28); --al-text-on-accent: #FFFFFF;
-}
-[data-brand="meda"][data-theme="dark"] {
-  --al-accent: #3B82F6; --al-accent-hover: #60A5FA;
-  --al-accent-soft: rgba(59, 130, 246, 0.20); --al-accent-border: rgba(59, 130, 246, 0.44);
-  --al-focus-ring: 0 0 0 3px rgba(59, 130, 246, 0.36); --al-text-on-accent: #FFFFFF;
-}
-
-/* Surface mode switch */
-:root {
-  --al-surface-card: var(--al-bg-card);
-  --al-surface-sidebar: var(--al-bg-sidebar);
-  --al-surface-border: var(--al-border-card);
-  --al-surface-shadow: var(--al-shadow-sm);
-  --al-surface-blur: none;
-  --al-surface-inset: none;
-}
-[data-material="glass"] {
-  --al-surface-card: var(--al-glass-bg);
-  --al-surface-sidebar: var(--al-glass-bg-strong);
-  --al-surface-border: var(--al-glass-border);
-  --al-surface-shadow: 0 0 0 1px var(--al-glass-outer-stroke), var(--al-shadow-md);
-  --al-surface-blur: blur(var(--al-glass-blur)) saturate(var(--al-glass-saturate));
-  --al-surface-inset: var(--al-glass-highlight);
-}
-
 /* ============================================================================
    Base & Aurora Ambient Backdrop
    ============================================================================ */
@@ -1386,6 +1169,23 @@ details.param-details > summary::-webkit-details-marker { display: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
 </style>
+
+<link rel="stylesheet" href="design-tokens.css">
+<style>
+.app-sidebar {background:var(--al-glass-bg);backdrop-filter:blur(30px) saturate(1.5);-webkit-backdrop-filter:blur(30px) saturate(1.5);box-shadow:inset -1px 0 rgba(255,255,255,.08)}
+.nav-item {padding:0 10px;min-height:40px;border:1px solid transparent;border-radius:10px}
+.nav-item.is-active {background:var(--al-accent-soft);border-color:var(--al-accent-border);color:var(--al-text-primary)}
+.nav-item .al-badge svg {width:14px;height:14px;opacity:1}
+.v3-showcase {margin:0 0 32px}.v3-showcase h2 {font-size:20px;margin:0 0 8px}.v3-showcase p {color:var(--al-text-secondary);font-size:13px;line-height:1.7}
+.v3-grid {display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-top:24px}.v3-settings {padding:8px 24px;border-radius:24px;background:var(--al-bg-card)}
+.v3-stage {position:relative;isolation:isolate;overflow:hidden;border-radius:24px;min-height:230px;padding:32px;display:grid;align-content:center;background:radial-gradient(ellipse at 20% 70%,#315c7d 0,transparent 60%),radial-gradient(ellipse at 90% 10%,#765d7a 0,transparent 65%),#141519}
+.v3-stage:before {content:'';position:absolute;width:90px;height:250px;background:#a9a1c566;transform:rotate(40deg);left:48%;z-index:-1}
+.v3-glass {padding:24px;border-radius:20px;color:#f5f5f7;background:rgba(20,21,25,.48);border-color:rgba(255,255,255,.14);box-shadow:inset 0 1px rgba(255,255,255,.14),0 12px 32px #0004}
+.v3-glass strong {font-size:15px}.v3-glass p {color:#dfdfe8}.v3-choices {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.v3-choices small {display:block;margin-top:8px;color:var(--al-text-secondary)}
+.al-btn:not(.al-btn-primary) {background:transparent;border-radius:999px;border:1px solid var(--al-border-hairline)}
+.modal-panel,.palette-panel {backdrop-filter:blur(30px) saturate(1.5);-webkit-backdrop-filter:blur(30px) saturate(1.5);background:var(--al-glass-bg);box-shadow:var(--al-glass-highlight),var(--al-shadow-lg)}
+@media(max-width:800px){.v3-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
   <div class="aurora-canvas" aria-hidden="true">
@@ -1403,7 +1203,7 @@ details.param-details > summary::-webkit-details-marker { display: none; }
         </svg>
       </div>
       <span class="brand-name">阿良设计语言</span>
-      <span class="brand-ver al-num">v2.0</span>
+      <span class="brand-ver al-num">v3.0</span>
     </div>
 
     <div class="topbar-controls">
@@ -1446,40 +1246,40 @@ details.param-details > summary::-webkit-details-marker { display: none; }
     <aside class="app-sidebar" aria-label="规范目录">
       <nav class="nav-list" id="sideNav">
         <a class="nav-item is-active" href="#sec-principles">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          <span class="al-badge" style="--badge-color:#567de5" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>
           <span>原则与三级体量</span>
         </a>
         <a class="nav-item" href="#sec-material">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg>
+          <span class="al-badge" style="--badge-color:#9866cd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg></span>
           <span>材质与玻璃对比</span>
         </a>
         <a class="nav-item" href="#sec-geometry">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="5"/><rect x="8" y="8" width="8" height="8" rx="2"/></svg>
+          <span class="al-badge" style="--badge-color:#d57c44" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="5"/><rect x="8" y="8" width="8" height="8" rx="2"/></svg></span>
           <span>G3 同心圆角</span>
         </a>
         <a class="nav-item" href="#sec-typography">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+          <span class="al-badge" style="--badge-color:#cf527a" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg></span>
           <span>排版与等宽数字</span>
         </a>
         <a class="nav-item" href="#sec-space-color">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h12M3 17h7"/></svg>
+          <span class="al-badge" style="--badge-color:#388fa7" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h12M3 17h7"/></svg></span>
           <span>间距刻度与色板</span>
         </a>
         <a class="nav-item" href="#sec-motion">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17c4 0 5-12 9-12s5 8 9 8"/></svg>
+          <span class="al-badge" style="--badge-color:#638e58" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17c4 0 5-12 9-12s5 8 9 8"/></svg></span>
           <span>物理动效实验室</span>
         </a>
         <div class="nav-sep"></div>
         <a class="nav-item" href="#sec-components">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="10" rx="5"/><circle cx="16" cy="12" r="3"/></svg>
+          <span class="al-badge" style="--badge-color:#8470cf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="10" rx="5"/><circle cx="16" cy="12" r="3"/></svg></span>
           <span>组件与快捷交互</span>
         </a>
         <a class="nav-item" href="#sec-roadmap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-          <span>五产品改造路线</span>
+          <span class="al-badge" style="--badge-color:#527bbe" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+          <span>六产品改造路线</span>
         </a>
         <a class="nav-item" href="#sec-specs">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+          <span class="al-badge" style="--badge-color:#a47653" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
           <span>完整参数数值表</span>
         </a>
       </nav>
@@ -1503,6 +1303,7 @@ details.param-details > summary::-webkit-details-marker { display: none; }
           <p>融合 <strong>Atrium</strong> 的工程物理精度（排版阶梯、解析 G3 同心圆角、可打断弹簧与帧预算）与 <strong>浮引</strong> 的人性化交互哲学（双外观双材质、极光流光、用不上的可关掉、键盘直达）。所有演示模块均可直接点击或拖动体验。</p>
         </div>
 
+        <section class="v3-showcase" id="sec-v3"><h2>安静的深色，有层次的通透。</h2><p>v3.0 · Obsidian Dark / 彩色方标 / 真毛玻璃。颜色帮助识别入口，留白承载内容。</p><div class="v3-grid"><div><div class="v3-settings"><div class="al-settings-row"><span class="al-badge al-badge-soft" style="--badge-color:#7399ef" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="m8 12 3 3 5-6"/></svg></span><div class="al-settings-copy"><strong>外观</strong><small>Obsidian Dark · 默认深色</small></div><button class="al-ghost" data-set-theme="light">切换浅色</button></div><div class="al-settings-row"><span class="al-badge al-badge-soft" style="--badge-color:#ba88df" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="m8 12 3 3 5-6"/></svg></span><div class="al-settings-copy"><strong>浮层材质</strong><small>30px 模糊与内侧微高光</small></div><button class="al-ghost" data-set-material="glass">通透玻璃</button></div><div class="al-settings-row"><span class="al-badge al-badge-soft" style="--badge-color:#55b99c" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="m8 12 3 3 5-6"/></svg></span><div class="al-settings-copy"><strong>低频模块</strong><small>用不上的功能可以收起</small></div><button class="al-ghost" id="v3-module" aria-pressed="true">已启用</button></div></div><div class="v3-choices" aria-label="布局选择"><button class="al-choice" aria-pressed="true">舒展布局<small>适合日常创作与阅读</small></button><button class="al-choice" aria-pressed="false">紧凑布局<small>适合信息密集的工作台</small></button></div></div><div class="v3-stage"><div class="al-glass v3-glass"><strong>真正的磨砂浮窗</strong><p>背后的色带经过模糊仍可感知。<br>blur(30px) · saturate(1.5)</p><span style="font-size:12px;color:#dfdfe8">对照：下方为未经过滤的背景</span></div></div></div></section>
         <!-- §0 Principles + L1/L2/L3 Tier Matrix -->
         <section class="ds-section" id="sec-principles">
           <div class="ds-section-head">
@@ -1907,7 +1708,7 @@ details.param-details > summary::-webkit-details-marker { display: none; }
         <section class="ds-section" id="sec-roadmap">
           <div class="ds-section-head-row">
             <div class="ds-section-head">
-              <h2>五款现有产品差距诊断与改造路线图</h2>
+              <h2>六款产品差距诊断与改造路线图</h2>
               <p>基于 2026-12-06 实机代码核验，暂未修改任何业务代码，待老板拍板后按 P0 → P1 逐个落地。</p>
             </div>
             <div class="seg" role="group" aria-label="路线图阶段筛选">
@@ -2532,6 +2333,7 @@ details.param-details > summary::-webkit-details-marker { display: none; }
 
   /* ================= 7. Five Products Roadmap ================= */
   const ROADMAP = [
+    {name:'Noda',tier:'L3 工作台 / L2 落地页',color:'#9873d6',gap:'v3.0 规范接入项，现有实现待产品专项核验。',p0:['默认 Obsidian Dark，接入彩色方标与去嵌套设置行','分享窗、工具箱、右键菜单统一真实毛玻璃'],p1:['补齐浅色与系统跟随、键盘退出栈及低频模块开关']},
     {
       name: '手写白板 CloverBoard', tier: 'L1 轻量专注', color: '#0A84FF',
       gap: '圆角散落 4–12px、间距混用 5–22px、浮层缺 kPop 动效与统一 Esc 栈。',
@@ -2540,7 +2342,7 @@ details.param-details > summary::-webkit-details-marker { display: none; }
     },
     {
       name: '蓝四叶草录制台', tier: 'L1 浮窗 + L3 主台', color: '#0A84FF',
-      gap: '当前处于官网原型迈向桌面落地阶段，零历史样式包袱，最适合做 v2.0 首款原生样板。',
+      gap: '当前处于官网原型迈向桌面落地阶段，零历史样式包袱，最适合做 v3.0 首款原生样板。',
       p0: ['录制浮窗严格走 L1：贴近摄像头居中悬浮 + 玻璃 Halo 保底 + 等宽计时器', '全键盘盲操：Space 启停、Enter 下一段、R 重录当前段、Esc 退出录制态'],
       p1: ['管理主台走 L3 双栏分组卡片，串联 MEDA 大纲导入与 Koda 轻包装导出', 'Good Takes 分段筛选与气口静音标记时间轴']
     },
@@ -2626,7 +2428,7 @@ details.param-details > summary::-webkit-details-marker { display: none; }
     { label: '切换：经典实色面板（省电专注）', py: 'qiehuan jd classic', hint: '外观操作', act: () => { applyMaterial('classic'); applyAurora(false); showToast('已切换为经典实色面板'); } },
     { label: '预览品牌色：Koda 绿四叶草', py: 'kd koda lv green', hint: '#10B981', act: () => { applyBrand('koda'); showToast('已切换为 Koda 翡翠绿'); } },
     { label: '预览品牌色：MEDA 黑四叶草', py: 'md meda hei blue', hint: '#3B82F6', act: () => { applyBrand('meda'); showToast('已切换为 MEDA 曜石蓝'); } },
-    { label: '五产品差距诊断：手写白板 / 蓝四叶草 / 个人网站', py: 'wb baiban lyc wz roadmap luxiantu', hint: '#sec-roadmap', act: () => location.hash = '#sec-roadmap' }
+    { label: '六产品差距诊断：手写白板 / 蓝四叶草 / 个人网站', py: 'wb baiban lyc wz roadmap luxiantu', hint: '#sec-roadmap', act: () => location.hash = '#sec-roadmap' }
   ];
   let palSel = 0;
   let palFiltered = COMMANDS;
@@ -2681,6 +2483,8 @@ details.param-details > summary::-webkit-details-marker { display: none; }
     }
   });
 
+  document.querySelectorAll('.v3-choices .al-choice').forEach(b => b.addEventListener('click', () => document.querySelectorAll('.v3-choices .al-choice').forEach(x => x.setAttribute('aria-pressed',String(x === b)))));
+  document.querySelector('#v3-module').addEventListener('click', e => {const b=e.currentTarget;const on=b.getAttribute('aria-pressed') !== 'true';b.setAttribute('aria-pressed',String(on));b.textContent=on?'已启用':'已关闭';});
   syncThemeControls();
 })();
 </script>

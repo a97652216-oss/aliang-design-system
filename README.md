@@ -1,10 +1,10 @@
-# 阿良设计规范 · Aliang Unified Design System v2.0
+# 阿良设计规范 · Aliang Unified Design System v3.0
 
 阿良全系软件与网站项目的统一设计语言规范、CSS Token 底座与交互可视化规范页。以后所有新立项及存量软件改造均须基于本仓库规范执行。
 
 ## 核心交付物
 
-- **[DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md)** — 完整设计语言规范 v2.0（含 L1 / L2 / L3 三级体量分级矩阵、浅色玻璃可读性保底、单一品牌色映射、标准组件与 Esc 优先级栈、五产品 P0/P1 迁移路线图）
+- **[DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md)** — 完整设计语言规范 v3.0（含 L1 / L2 / L3 三级体量分级矩阵、浅色玻璃可读性保底、单一品牌色映射、标准组件与 Esc 优先级栈、六产品 P0/P1 迁移路线图）
 - **[design-tokens.css](./design-tokens.css)** — 通用 CSS Custom Properties 底座（色板、字阶、圆角同心公式、间距刻度、弹簧/缓动动效变量、浅色/暗色双主题）
 - **[DESIGN_SYSTEM.html](./DESIGN_SYSTEM.html)** — 交互式可视化规范展示页（可直接在浏览器中打开预览材质对比、几何圆角、字阶、间距、动效曲线与组件规范）
 
@@ -21,3 +21,12 @@
 1. 新项目或改造项目直接引入 `./design-tokens.css` 作为样式底座。
 2. 依据产品体量对照 `./DESIGN_SYSTEM.md` 确定 L1 / L2 / L3 级别与对应组件规则。
 3. 在浏览器打开 `./DESIGN_SYSTEM.html` 对照动效参数与交互细节进行验收。
+
+
+## v3.0 默认视觉
+
+默认 Obsidian Dark（#050505 / #141519），保留浅色与跟随系统。侧栏与浮窗使用 24–36px 真实毛玻璃；导航强制 22px 彩色圆角方标，设置行使用 32px 淡色方标。选中态为淡透底、细描边与角标，次级操作采用轻量胶囊；正式界面禁用系统 Emoji。
+
+六产品：手写白板、蓝四叶草、Koda、Meda、Noda、个人网站。先遵守 DESIGN_SYSTEM.md 第 9 节，再对照产品体量应用原有排版与动效规则。
+
+验收入口：直接打开 DESIGN_SYSTEM.html；无头 Chromium 结果与默认深色/浅色截图位于 `verification/`。这次验收覆盖规范样板，产品迁移仍按矩阵分别实施。
