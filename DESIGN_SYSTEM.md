@@ -307,6 +307,25 @@
 | `stompbox-gig` | 效果器硬朗风 | `#FF6B4A`（`#1F0803`） | `#C2410C`（`#FFF`） | 硬件触感、朱红高亮 |
 | `wobble-drops` | 柔墨手帐 | `#F59E0B`（`#1F1302`） | `#B45309`（`#FFF`） | 温和赭黄、手写松弛 |
 
+### 5.7 Mac 同款固定图标体系（Ionicons · MIT 开源）
+
+全家族产品统一采用 **Ionicons（[ionic.io/ionicons](https://ionic.io/ionicons)，MIT 开源协议）** 作为标准图标源：侧栏与设置导航统一用 **Filled 实心图标** 嵌入 `22px` macOS 彩色圆角方标（`.al-badge`），正文/按钮辅助用 **Outline 线框图标**（`1.8px`）。**相同功能在所有软件里固定同一个图标与同一个方标底色**（严格对标 macOS 系统设置）：
+
+| 固定功能项 | Ionicons 图标名 | 固定方标底色 | 说明 |
+| :--- | :--- | :--- | :--- |
+| **通用** | `settings` | `#8E8E93`（中性灰） | 与 macOS 通用齿轮一致 |
+| **外观 / 材质** | `contrast` | `#1C1C1E`（深墨） | 与 macOS 外观半圆一致 |
+| **通知** | `notifications` | `#FF3B30`（苹果红） | 与 macOS 通知铃铛一致 |
+| **声音 / 音频** | `volume-high` | `#FF2D55`（玫红） | 与 macOS 声效喇叭一致 |
+| **专注 / 夜间** | `moon` | `#5856D6`（靛紫） | 与 macOS 专注模式一致 |
+| **隐私与权限** | `hand-left` / `shield-checkmark` | `#007AFF`（苹果蓝） | 与 macOS 隐私与安全一致 |
+| **账号 / 团队** | `people` | `#007AFF`（苹果蓝） | 与 macOS 用户与群组一致 |
+| **键盘 / 快捷键** | `keypad` | `#8E8E93`（中性灰） | 与 macOS 键盘设置一致 |
+| **AI 引擎 / 模型** | `sparkles` | `#AF52DE`（紫罗兰） | AI 连接、模型与能力开关 |
+| **数据 / 分析** | `stats-chart` | `#34C759`（翡翠绿） | 指标看板与复盘数据 |
+| **存储 / 云同步** | `cloud` | `#32ADE6`（天蓝） | 备份、导出与工作区路径 |
+| **更新 / 关于** | `rocket` / `information-circle` | `#FF9500`（暖橙） | 版本检查与软件信息 |
+
 ---
 
 ## 6. 标准组件与交互范式（消除跨端歧义）
