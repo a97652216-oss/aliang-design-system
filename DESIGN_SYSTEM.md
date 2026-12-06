@@ -19,7 +19,12 @@
 3. **运动像真实物体**：动画可中途打断、位置连续、按实际时间推进（与刷新率无关）；可见位移/缩放不用 `linear`；**出场永远比入场更快且不带回弹**；超过 `500ms` 的动画仅允许用于背景氛围，绝不阻断交互。
 4. **极简与人性化（浮引哲学）**：每页只保留 **1 个主焦点**；低频模块支持「用不上的可关掉」；浮窗小巧居中不挡手上的事；快捷键、首字母搜索与 `Esc` 退出全线可预期。
 5. **按体量分级适配，绝不一刀切**：工具的复杂度决定界面骨架，而非反过来把重型工作台套进轻量小工具。
-6. **UI 与图标全面对齐 macOS 原生标准**：界面骨架、浮动水玻璃顶栏（`.app-topbar`）、外观缩略图与透度滑块、圆形色点选择器以及**所有导航与设置行图标（饱满的 macOS 风格彩色圆角方标 + SF 风格清晰白符号，严禁干瘪细线或系统 Emoji）**，全面向 macOS 系统设置看齐。
+6. **UI 与图标全面对齐 macOS 原生标准**：界面骨架、浮动水玻璃顶栏（`.app-topbar`）、外观缩略图与透度滑块、圆形色点选择器以及**所有导航与设置行图标（饱满的 macOS 风格彩色圆角方标 + SF 风格清晰白色符号，严禁干瘪细线或系统 Emoji）**，全面向 macOS 系统设置看齐。
+   - **图标版权与跨端方案**：Apple 官方 SF Symbols 仅授权在 Apple 平台原生 App（如 macOS Swift 壳）中直接调用；Web 与 Windows/Electron 跨端产品**不直接搬运苹果闭源图标资源**，而是用 **MIT 开源 SF 风格几何符号 + macOS 同款彩色圆角方标（带微高光渐变底）** 1:1 复刻视觉质感，既零版权风险又跨端一致。
+   - **Apple HIG 权威对齐**：菜单、上下文菜单、按钮操作与动效物理基准同步对齐 Apple 官方指南：
+     - [Apple 人机界面指南（中文总览）](https://developer.apple.com/cn/design/human-interface-guidelines/)
+     - [Apple HIG · 菜单与操作（Menus and Actions）](https://developer.apple.com/cn/design/human-interface-guidelines/menus-and-actions)
+     - [Apple Design Resources（官方设计资源与规范）](https://developer.apple.com/design/resources/)
 
 ### 0.2 三级体量分层落地矩阵（硬规则）
 
