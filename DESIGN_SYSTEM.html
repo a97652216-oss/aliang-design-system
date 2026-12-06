@@ -1,0 +1,2688 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-theme-mode="dark" data-material="classic" data-brand="default" data-aurora="off">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>阿良统一设计语言规范 · Aliang Design System v2.0</title>
+<script>
+(() => {
+  try {
+    const mode = localStorage.getItem('al.ds.theme') || 'dark';
+    const dark = mode === 'dark' || (mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme-mode', mode);
+    document.documentElement.setAttribute('data-material', localStorage.getItem('al.ds.material') || 'classic');
+    document.documentElement.setAttribute('data-aurora', localStorage.getItem('al.ds.aurora') || 'off');
+    document.documentElement.setAttribute('data-brand', localStorage.getItem('al.ds.brand') || 'default');
+  } catch (e) {}
+})();
+</script>
+<style>
+/* ============================================================================
+   Aliang Unified Design Tokens v2.0 (1:1 Parity with design-tokens.css)
+   ============================================================================ */
+:root {
+  --al-font-sans: "MiSans", -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "SF Pro Display", "PingFang SC", "Segoe UI Variable Text", "Hiragino Sans GB",
+    "Microsoft YaHei", system-ui, sans-serif;
+  --al-font-mono: "SF Mono", ui-monospace, SFMono-Regular, "Cascadia Mono",
+    Menlo, Consolas, monospace;
+
+  --al-fw-regular: 400;
+  --al-fw-medium: 500;
+  --al-fw-semibold: 600;
+
+  --al-fs-large-title: 30px;  --al-lh-large-title: 38px;
+  --al-fs-title: 20px;        --al-lh-title: 26px;
+  --al-fs-subtitle: 15px;     --al-lh-subtitle: 22px;
+  --al-fs-row: 15px;          --al-lh-row: 21px;
+  --al-fs-body: 14px;         --al-lh-body: 20px;
+  --al-fs-panel: 13.5px;      --al-lh-panel: 19px;
+  --al-fs-note: 13px;         --al-lh-note: 19px;
+  --al-fs-section: 13px;      --al-lh-section: 18px;
+  --al-fs-footnote: 12px;     --al-lh-footnote: 16px;
+  --al-fs-caption: 11.5px;    --al-lh-caption: 15px;
+
+  --al-space-2xs: 4px;
+  --al-space-xs: 8px;
+  --al-space-s: 10px;
+  --al-space-m: 12px;
+  --al-space-l: 14px;
+  --al-space-xl: 16px;
+  --al-space-2xl: 24px;
+
+  --al-r-bar: 30px;
+  --al-r-panel: 24px;
+  --al-r-widget: 22px;
+  --al-r-card: 16px;
+  --al-r-module: 14px;
+  --al-r-control: 10px;
+  --al-r-chip: 8px;
+  --al-r-min: 6px;
+  --al-r-pill: 9999px;
+
+  --al-topbar-h: 56px;
+  --al-sidebar-w: 232px;
+
+  --al-dur-press: 90ms;
+  --al-dur-hover-in: 115ms;
+  --al-dur-exit-fade: 120ms;
+  --al-dur-exit-scale: 130ms;
+  --al-dur-fade-in: 160ms;
+  --al-dur-hover-out: 210ms;
+  --al-dur-page: 320ms;
+  --al-dur-pop: 360ms;
+  --al-dur-color: 450ms;
+
+  --al-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --al-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --al-ease-back: cubic-bezier(0.34, 1.32, 0.64, 1);
+  --al-ease-pop: cubic-bezier(0.22, 1.18, 0.36, 1);
+}
+
+@supports (animation-timing-function: linear(0, 1)) {
+  :root {
+    --al-ease-pop: linear(
+      0, 0.145, 0.454, 0.774, 0.996, 1.084, 1.073, 1.031, 0.999, 0.989,
+      0.993, 0.999, 1.001, 1
+    );
+  }
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --al-bg-page: #F5F5F7;
+  --al-bg-sidebar: #ECECEF;
+  --al-bg-topbar: rgba(245, 245, 247, 0.84);
+  --al-bg-card: #FFFFFF;
+  --al-bg-card-hover: #FAFAFC;
+  --al-bg-fill: #E5E5EA;
+  --al-bg-fill-hover: #DCDCE2;
+  --al-bg-sunk: #EFEFF2;
+  --al-bg-overlay: rgba(17, 19, 23, 0.38);
+
+  --al-border-hairline: rgba(17, 19, 23, 0.09);
+  --al-border-strong: rgba(17, 19, 23, 0.16);
+  --al-border-card: rgba(17, 19, 23, 0.08);
+  --al-divider: rgba(17, 19, 23, 0.10);
+
+  --al-text-primary: #111317;
+  --al-text-secondary: rgba(17, 19, 23, 0.68);
+  --al-text-muted: rgba(17, 19, 23, 0.52);
+  --al-text-on-accent: #FFFFFF;
+
+  --al-accent: #007AFF;
+  --al-accent-hover: #0066D6;
+  --al-accent-soft: rgba(0, 122, 255, 0.11);
+  --al-accent-border: rgba(0, 122, 255, 0.30);
+  --al-focus-ring: 0 0 0 3px rgba(0, 122, 255, 0.28);
+
+  --al-status-ok: #1E9E46;
+  --al-status-ok-soft: rgba(30, 158, 70, 0.12);
+  --al-status-warn: #B86E00;
+  --al-status-warn-soft: rgba(184, 110, 0, 0.12);
+  --al-status-err: #E0352B;
+  --al-status-err-soft: rgba(224, 53, 43, 0.11);
+
+  --al-glass-bg: rgba(255, 255, 255, 0.76);
+  --al-glass-bg-strong: rgba(255, 255, 255, 0.86);
+  --al-glass-border: rgba(255, 255, 255, 0.72);
+  --al-glass-outer-stroke: rgba(17, 19, 23, 0.09);
+  --al-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.88), inset 0 -1px 0 rgba(17, 19, 23, 0.05);
+  --al-glass-blur: 22px;
+  --al-glass-saturate: 1.35;
+  --al-text-halo: 0 0 10px rgba(255, 255, 255, 0.55), 0 1px 2px rgba(255, 255, 255, 0.35);
+
+  --al-shadow-sm: 0 1px 3px rgba(17, 19, 23, 0.05);
+  --al-shadow-md: 0 10px 28px rgba(17, 19, 23, 0.08);
+  --al-shadow-lg: 0 22px 54px rgba(17, 19, 23, 0.14);
+
+  --al-aurora-a: rgba(10, 132, 255, 0.16);
+  --al-aurora-b: rgba(175, 118, 255, 0.14);
+  --al-aurora-c: rgba(244, 199, 106, 0.16);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --al-bg-page: #1C1C1E;
+  --al-bg-sidebar: #161618;
+  --al-bg-topbar: rgba(24, 24, 26, 0.80);
+  --al-bg-card: #2C2C2E;
+  --al-bg-card-hover: #333336;
+  --al-bg-fill: #3A3A3C;
+  --al-bg-fill-hover: #46464A;
+  --al-bg-sunk: #222224;
+  --al-bg-overlay: rgba(0, 0, 0, 0.62);
+
+  --al-border-hairline: rgba(255, 255, 255, 0.10);
+  --al-border-strong: rgba(255, 255, 255, 0.18);
+  --al-border-card: rgba(255, 255, 255, 0.08);
+  --al-divider: rgba(255, 255, 255, 0.10);
+
+  --al-text-primary: rgba(245, 245, 247, 0.96);
+  --al-text-secondary: rgba(245, 245, 247, 0.72);
+  --al-text-muted: rgba(245, 245, 247, 0.54);
+  --al-text-on-accent: #FFFFFF;
+
+  --al-accent: #0A84FF;
+  --al-accent-hover: #3B9EFF;
+  --al-accent-soft: rgba(10, 132, 255, 0.18);
+  --al-accent-border: rgba(10, 132, 255, 0.44);
+  --al-focus-ring: 0 0 0 3px rgba(10, 132, 255, 0.36);
+
+  --al-status-ok: #30D158;
+  --al-status-ok-soft: rgba(48, 209, 88, 0.16);
+  --al-status-warn: #FF9F0A;
+  --al-status-warn-soft: rgba(255, 159, 10, 0.16);
+  --al-status-err: #FF453A;
+  --al-status-err-soft: rgba(255, 69, 58, 0.16);
+
+  --al-glass-bg: rgba(44, 44, 48, 0.60);
+  --al-glass-bg-strong: rgba(26, 26, 30, 0.76);
+  --al-glass-border: rgba(255, 255, 255, 0.16);
+  --al-glass-outer-stroke: rgba(0, 0, 0, 0.38);
+  --al-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(0, 0, 0, 0.28);
+  --al-glass-blur: 24px;
+  --al-glass-saturate: 1.45;
+  --al-text-halo: 0 1px 6px rgba(0, 0, 0, 0.44), 0 0 2px rgba(0, 0, 0, 0.32);
+
+  --al-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
+  --al-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.36);
+  --al-shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.56);
+
+  --al-aurora-a: rgba(106, 167, 255, 0.24);
+  --al-aurora-b: rgba(245, 168, 255, 0.18);
+  --al-aurora-c: rgba(244, 199, 106, 0.14);
+}
+
+/* Brand overrides */
+[data-brand="koda"][data-theme="light"] {
+  --al-accent: #059669; --al-accent-hover: #047857;
+  --al-accent-soft: rgba(5, 150, 105, 0.12); --al-accent-border: rgba(5, 150, 105, 0.34);
+  --al-focus-ring: 0 0 0 3px rgba(5, 150, 105, 0.28); --al-text-on-accent: #FFFFFF;
+}
+[data-brand="koda"][data-theme="dark"] {
+  --al-accent: #10B981; --al-accent-hover: #34D399;
+  --al-accent-soft: rgba(16, 185, 129, 0.18); --al-accent-border: rgba(16, 185, 129, 0.42);
+  --al-focus-ring: 0 0 0 3px rgba(16, 185, 129, 0.34); --al-text-on-accent: #03261C;
+}
+[data-brand="meda"][data-theme="light"] {
+  --al-accent: #2563EB; --al-accent-hover: #1D4ED8;
+  --al-accent-soft: rgba(37, 99, 235, 0.12); --al-accent-border: rgba(37, 99, 235, 0.32);
+  --al-focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.28); --al-text-on-accent: #FFFFFF;
+}
+[data-brand="meda"][data-theme="dark"] {
+  --al-accent: #3B82F6; --al-accent-hover: #60A5FA;
+  --al-accent-soft: rgba(59, 130, 246, 0.20); --al-accent-border: rgba(59, 130, 246, 0.44);
+  --al-focus-ring: 0 0 0 3px rgba(59, 130, 246, 0.36); --al-text-on-accent: #FFFFFF;
+}
+
+/* Surface mode switch */
+:root {
+  --al-surface-card: var(--al-bg-card);
+  --al-surface-sidebar: var(--al-bg-sidebar);
+  --al-surface-border: var(--al-border-card);
+  --al-surface-shadow: var(--al-shadow-sm);
+  --al-surface-blur: none;
+  --al-surface-inset: none;
+}
+[data-material="glass"] {
+  --al-surface-card: var(--al-glass-bg);
+  --al-surface-sidebar: var(--al-glass-bg-strong);
+  --al-surface-border: var(--al-glass-border);
+  --al-surface-shadow: 0 0 0 1px var(--al-glass-outer-stroke), var(--al-shadow-md);
+  --al-surface-blur: blur(var(--al-glass-blur)) saturate(var(--al-glass-saturate));
+  --al-surface-inset: var(--al-glass-highlight);
+}
+
+/* ============================================================================
+   Base & Aurora Ambient Backdrop
+   ============================================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  font-family: var(--al-font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--al-text-primary);
+  background: var(--al-bg-page);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis-weight: none;
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--al-bg-page);
+  color: var(--al-text-primary);
+  transition: background-color var(--al-dur-color) var(--al-ease-out), color var(--al-dur-color) var(--al-ease-out);
+  overflow-x: hidden;
+}
+:focus-visible { outline: none; box-shadow: var(--al-focus-ring); }
+.al-num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+
+/* Aurora layer (visible when data-aurora="on", enhanced under glass) */
+.aurora-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 450ms var(--al-ease-out);
+}
+[data-aurora="on"] .aurora-canvas { opacity: 1; }
+.aurora-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(84px);
+  will-change: transform;
+}
+.aurora-orb.a {
+  width: 560px; height: 420px; left: 8%; top: 6%;
+  background: var(--al-aurora-a);
+  animation: orb-drift-a 18s ease-in-out infinite alternate;
+}
+.aurora-orb.b {
+  width: 520px; height: 420px; right: 6%; top: 18%;
+  background: var(--al-aurora-b);
+  animation: orb-drift-b 22s ease-in-out infinite alternate;
+}
+.aurora-orb.c {
+  width: 480px; height: 380px; left: 38%; bottom: 4%;
+  background: var(--al-aurora-c);
+  animation: orb-drift-c 20s ease-in-out infinite alternate;
+}
+@keyframes orb-drift-a { from { transform: translate(0, 0) scale(1); } to { transform: translate(48px, 32px) scale(1.08); } }
+@keyframes orb-drift-b { from { transform: translate(0, 0) scale(1); } to { transform: translate(-44px, 38px) scale(1.1); } }
+@keyframes orb-drift-c { from { transform: translate(0, 0) scale(1); } to { transform: translate(32px, -36px) scale(1.06); } }
+
+/* ============================================================================
+   App Shell (Atrium Settings Center Topbar 56 + Sidebar 232 + Workspace)
+   ============================================================================ */
+.app-topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--al-topbar-h);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--al-space-m);
+  padding: 0 var(--al-space-xl);
+  background: var(--al-bg-topbar);
+  border-bottom: 1px solid var(--al-border-hairline);
+  backdrop-filter: blur(22px) saturate(1.3);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+}
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: var(--al-space-s);
+  min-width: 0;
+  flex-shrink: 0;
+}
+.brand-mark {
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  background: var(--al-accent);
+  color: var(--al-text-on-accent);
+  display: grid; place-items: center;
+  box-shadow: 0 2px 8px var(--al-accent-soft);
+  flex-shrink: 0;
+}
+.brand-name {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.brand-ver {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--al-text-muted);
+  padding: 2px 8px;
+  border-radius: var(--al-r-pill);
+  background: var(--al-bg-fill);
+}
+
+.topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--al-space-s);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.topbar-controls::-webkit-scrollbar { display: none; }
+
+/* Unsaved badge in topbar (Atrium §8) */
+.unsaved-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--al-space-xs);
+  padding: 4px 8px 4px 10px;
+  border-radius: var(--al-r-pill);
+  background: var(--al-bg-card);
+  border: 1px solid var(--al-border-strong);
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-2px);
+  transition: opacity 160ms var(--al-ease-out), transform 160ms var(--al-ease-out);
+}
+.unsaved-bar.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.unsaved-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--al-status-warn);
+}
+.unsaved-bar.is-saved .unsaved-dot { background: var(--al-status-ok); }
+
+/* Segmented Control */
+.seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--al-bg-sunk);
+  border: 1px solid var(--al-border-hairline);
+  flex-shrink: 0;
+}
+.seg button {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--al-text-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 115ms var(--al-ease-out), color 115ms var(--al-ease-out), border-color 115ms var(--al-ease-out);
+}
+.seg button:hover { color: var(--al-text-primary); }
+.seg button[aria-pressed="true"] {
+  background: var(--al-bg-card);
+  color: var(--al-text-primary);
+  border-color: var(--al-accent-border);
+  box-shadow: var(--al-shadow-sm);
+}
+
+.icon-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--al-r-pill);
+  border: 1px solid var(--al-border-hairline);
+  background: var(--al-bg-card);
+  color: var(--al-text-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 115ms var(--al-ease-out), color 115ms var(--al-ease-out), border-color 115ms var(--al-ease-out), transform 90ms var(--al-ease-out);
+}
+.icon-pill-btn:hover { color: var(--al-text-primary); border-color: var(--al-border-strong); }
+.icon-pill-btn:active { transform: scale(0.97); }
+.icon-pill-btn[aria-pressed="true"] {
+  background: var(--al-accent-soft);
+  border-color: var(--al-accent-border);
+  color: var(--al-accent);
+}
+
+.brand-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px;
+  height: 34px;
+  border-radius: var(--al-r-pill);
+  border: 1px solid var(--al-border-hairline);
+  background: var(--al-bg-sunk);
+  flex-shrink: 0;
+}
+.brand-dot {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 115ms var(--al-ease-out), box-shadow 115ms var(--al-ease-out);
+}
+.brand-dot:hover { transform: scale(1.12); }
+.brand-dot[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--al-bg-card), 0 0 0 4px var(--al-text-primary);
+}
+
+/* Shell Grid */
+.app-shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  padding-top: var(--al-topbar-h);
+  min-height: 100vh;
+}
+
+/* Sidebar (Atrium exact: 232px, pill active 38px/R19, bottom status switch) */
+.app-sidebar {
+  position: fixed;
+  top: var(--al-topbar-h);
+  left: 0;
+  bottom: 0;
+  width: var(--al-sidebar-w);
+  display: flex;
+  flex-direction: column;
+  padding: var(--al-space-xl) var(--al-space-m);
+  background: var(--al-surface-sidebar);
+  border-right: 1px solid var(--al-border-hairline);
+  backdrop-filter: var(--al-surface-blur);
+  -webkit-backdrop-filter: var(--al-surface-blur);
+  z-index: 20;
+}
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  flex: 1;
+}
+.nav-sep {
+  height: 1px;
+  margin: var(--al-space-m) var(--al-space-xs);
+  background: var(--al-divider);
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--al-space-s);
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 19px;
+  text-decoration: none;
+  color: var(--al-text-secondary);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: background-color 115ms var(--al-ease-out), color 115ms var(--al-ease-out);
+}
+.nav-item:hover {
+  background: var(--al-bg-fill);
+  color: var(--al-text-primary);
+}
+.nav-item.is-active {
+  background: var(--al-accent);
+  color: var(--al-text-on-accent);
+  font-weight: 600;
+}
+.nav-item svg { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.85; }
+.nav-item.is-active svg { opacity: 1; }
+
+.sidebar-status {
+  margin-top: var(--al-space-m);
+  padding-top: var(--al-space-m);
+  border-top: 1px solid var(--al-divider);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--al-space-xs);
+}
+.status-meta { display: flex; flex-direction: column; gap: 2px; }
+.status-row {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 600; color: var(--al-text-primary);
+}
+.status-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--al-status-ok);
+  box-shadow: 0 0 8px var(--al-status-ok);
+}
+.status-sub { font-size: 11.5px; color: var(--al-text-muted); padding-left: 13px; }
+
+/* Main Workspace */
+.app-main {
+  margin-left: var(--al-sidebar-w);
+  flex: 1;
+  min-width: 0;
+  padding: var(--al-space-2xl) 32px 120px;
+}
+.workspace-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+/* ============================================================================
+   Typography & Cards
+   ============================================================================ */
+.page-hero { display: flex; flex-direction: column; gap: 8px; }
+.page-hero h1 {
+  margin: 0;
+  font-size: var(--al-fs-large-title);
+  line-height: var(--al-lh-large-title);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.page-hero p {
+  margin: 0;
+  font-size: var(--al-fs-subtitle);
+  line-height: var(--al-lh-subtitle);
+  color: var(--al-text-secondary);
+  max-width: 760px;
+}
+
+.ds-section {
+  scroll-margin-top: 76px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--al-space-l);
+}
+.ds-section-head { display: flex; flex-direction: column; gap: 4px; }
+.ds-section-head-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--al-space-m);
+  flex-wrap: wrap;
+}
+.ds-section-head h2 {
+  margin: 0;
+  font-size: var(--al-fs-title);
+  line-height: var(--al-lh-title);
+  font-weight: 600;
+}
+.ds-section-head p {
+  margin: 0;
+  font-size: var(--al-fs-note);
+  line-height: var(--al-lh-note);
+  color: var(--al-text-secondary);
+}
+
+.al-card {
+  border-radius: var(--al-r-panel);
+  padding: var(--al-space-l);
+  background: var(--al-surface-card);
+  border: 1px solid var(--al-surface-border);
+  box-shadow: var(--al-surface-inset), var(--al-surface-shadow);
+  backdrop-filter: var(--al-surface-blur);
+  -webkit-backdrop-filter: var(--al-surface-blur);
+  transition: background-color var(--al-dur-color) var(--al-ease-out), border-color var(--al-dur-color) var(--al-ease-out);
+}
+@supports (corner-shape: squircle) {
+  .al-card, .principle-card, .motion-card, .modal-panel { corner-shape: squircle; }
+}
+
+/* Principles Grid (Atrium Screenshot 1) */
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--al-space-m);
+}
+.principle-card {
+  border-radius: var(--al-r-panel);
+  padding: var(--al-space-xl);
+  background: var(--al-surface-card);
+  border: 1px solid var(--al-surface-border);
+  box-shadow: var(--al-surface-inset), var(--al-surface-shadow);
+  backdrop-filter: var(--al-surface-blur);
+  -webkit-backdrop-filter: var(--al-surface-blur);
+  display: flex;
+  flex-direction: column;
+  gap: var(--al-space-xs);
+}
+.principle-num {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--al-accent);
+}
+.principle-card h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.principle-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--al-text-secondary);
+}
+
+/* ============================================================================
+   Tiered Adaptation Matrix (L1 / L2 / L3 Interactive)
+   ============================================================================ */
+.tier-grid {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: var(--al-space-xl);
+  align-items: stretch;
+}
+.tier-preview-stage {
+  border-radius: 14px;
+  padding: var(--al-space-xl);
+  background: var(--al-bg-sunk);
+  border: 1px solid var(--al-border-hairline);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--al-space-m);
+}
+.wireframe-box {
+  height: 170px;
+  border-radius: 12px;
+  border: 1px solid var(--al-border-strong);
+  background: var(--al-bg-card);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+}
+.wf-sidebar {
+  width: 66px;
+  background: var(--al-bg-sidebar);
+  border-right: 1px solid var(--al-divider);
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.wf-pill { height: 10px; border-radius: 99px; background: var(--al-bg-fill); }
+.wf-pill.on { background: var(--al-accent); }
+.wf-main { flex: 1; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.wf-card { border-radius: 8px; background: var(--al-bg-sunk); border: 1px solid var(--al-border-hairline); flex: 1; }
+.wf-float-bar {
+  position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+  width: 148px; height: 22px; border-radius: 99px;
+  background: var(--al-bg-card); border: 1px solid var(--al-accent-border);
+  box-shadow: var(--al-shadow-sm);
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.wf-float-bar i { width: 16px; height: 6px; border-radius: 99px; background: var(--al-bg-fill); display: block; }
+.wf-float-bar i:first-child { background: var(--al-accent); }
+.wf-canvas-hint {
+  margin: auto;
+  font-size: 12px;
+  color: var(--al-text-muted);
+  text-align: center;
+}
+.tier-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--al-space-m);
+}
+.tier-col {
+  border-radius: 14px;
+  padding: var(--al-space-l);
+  background: var(--al-bg-sunk);
+  border: 1px solid var(--al-border-hairline);
+}
+.tier-col h4 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tier-col ul {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--al-text-secondary);
+}
+
+/* ============================================================================
+   1. Glass Comparator (Atrium Liquid vs Frosted Draggable Split)
+   ============================================================================ */
+.glass-stage {
+  position: relative;
+  height: 272px;
+  border-radius: var(--al-r-panel);
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+  border: 1px solid var(--al-border-hairline);
+  cursor: ew-resize;
+}
+.glass-wall {
+  position: absolute;
+  inset: 0;
+  transition: opacity 420ms var(--al-ease-out);
+}
+.glass-wall.dark-wall {
+  background:
+    radial-gradient(ellipse 68% 90% at 18% 48%, #f2723c 0%, rgba(242, 114, 60, 0) 62%),
+    radial-gradient(ellipse 60% 85% at 54% 38%, #6d35d8 0%, rgba(109, 53, 216, 0) 62%),
+    radial-gradient(ellipse 64% 85% at 86% 68%, #1bb0f8 0%, rgba(27, 176, 248, 0) 62%),
+    radial-gradient(ellipse 50% 60% at 86% 12%, #f4b24c 0%, rgba(244, 178, 76, 0) 58%),
+    linear-gradient(135deg, #101638 0%, #1c103b 52%, #072242 100%);
+}
+.glass-wall.light-wall {
+  opacity: 0;
+  background:
+    radial-gradient(ellipse 65% 85% at 22% 28%, #85d4ff 0%, rgba(133, 212, 255, 0) 62%),
+    radial-gradient(ellipse 58% 82% at 62% 24%, #e5efff 0%, rgba(229, 239, 255, 0) 62%),
+    radial-gradient(ellipse 62% 78% at 78% 82%, #b5ea8d 0%, rgba(181, 234, 141, 0) 64%),
+    radial-gradient(ellipse 55% 70% at 18% 86%, #ffe39e 0%, rgba(255, 227, 158, 0) 60%),
+    linear-gradient(160deg, #dff1ff 0%, #f5f9ff 50%, #e7f6dc 100%);
+}
+.glass-stage[data-wall="light"] .glass-wall.light-wall { opacity: 1; }
+
+/* Decorative curved wave ribbon inside wallpaper */
+.glass-wall::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(ellipse 75% 42% at 50% 62%, rgba(255,255,255,0.22), transparent 65%);
+  transform: rotate(-8deg);
+}
+
+.glass-pill-wrap {
+  position: absolute;
+  left: 5%; right: 5%;
+  top: 50%;
+  height: 92px;
+  transform: translateY(-50%);
+}
+.glass-half {
+  position: absolute;
+  inset: 0;
+  border-radius: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  gap: 16px;
+  transition: color 450ms var(--al-ease-out);
+}
+/* Left: Liquid Glass (high transparency, crisp edge specular, subtle refraction) */
+.glass-half.is-liquid {
+  clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0);
+  background: linear-gradient(180deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.06) 48%, rgba(255,255,255,0.16) 100%);
+  backdrop-filter: blur(8px) saturate(1.55) contrast(1.06);
+  -webkit-backdrop-filter: blur(8px) saturate(1.55) contrast(1.06);
+  border: 1.5px solid rgba(255,255,255,0.52);
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,0.48),
+    inset 0 -2px 4px rgba(10,132,255,0.20),
+    0 18px 42px rgba(0,0,0,0.24);
+}
+/* Right: Frosted Glass (higher blur, calm tinted scrim, higher text readability) */
+.glass-half.is-frosted {
+  clip-path: inset(0 0 0 var(--split, 50%));
+  background: rgba(245, 245, 250, 0.24);
+  backdrop-filter: blur(28px) saturate(1.25);
+  -webkit-backdrop-filter: blur(28px) saturate(1.25);
+  border: 1px solid rgba(255,255,255,0.34);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.38), 0 16px 38px rgba(0,0,0,0.22);
+}
+.glass-stage[data-wall="light"] .glass-half.is-liquid {
+  background: linear-gradient(180deg, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.42) 55%, rgba(255,255,255,0.58) 100%);
+  border-color: rgba(255,255,255,0.88);
+  box-shadow: inset 0 1.5px 2px rgba(255,255,255,0.95), 0 0 0 1px rgba(17,19,23,0.10), 0 14px 32px rgba(17,19,23,0.12);
+}
+.glass-stage[data-wall="light"] .glass-half.is-frosted {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(255,255,255,0.92);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.96), 0 0 0 1px rgba(17,19,23,0.09), 0 14px 32px rgba(17,19,23,0.10);
+}
+
+.glass-bar-content {
+  display: flex; align-items: center; gap: 14px;
+  color: rgba(255,255,255,0.96);
+  text-shadow: 0 1px 6px rgba(0,0,0,0.40);
+}
+.glass-stage[data-wall="light"] .glass-bar-content {
+  color: #111317;
+  text-shadow: 0 0 10px rgba(255,255,255,0.68), 0 1px 2px rgba(255,255,255,0.45);
+}
+.glass-dock-icons { display: flex; align-items: center; gap: 10px; }
+.glass-dock-icon {
+  width: 40px; height: 40px; border-radius: 12px;
+  display: grid; place-items: center;
+  font-size: 16px; font-weight: 600; color: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+}
+.glass-clock { text-align: right; }
+.glass-clock strong { display: block; font-size: 19px; font-weight: 600; line-height: 1.15; }
+.glass-clock span { font-size: 11.5px; font-weight: 600; opacity: 0.84; }
+
+.glass-badge {
+  position: absolute; top: 14px;
+  padding: 4px 12px; border-radius: 999px;
+  font-size: 12px; font-weight: 600;
+  color: #fff;
+  background: rgba(0,0,0,0.48);
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+}
+.glass-badge.left { left: 16px; }
+.glass-badge.right { right: 16px; }
+.glass-lum-note {
+  position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+  padding: 4px 12px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 500;
+  color: #fff; background: rgba(0,0,0,0.46); backdrop-filter: blur(10px);
+  white-space: nowrap; pointer-events: none;
+}
+
+.glass-divider {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: var(--split, 50%);
+  width: 2px;
+  background: rgba(255,255,255,0.92);
+  box-shadow: 0 0 12px rgba(0,0,0,0.35);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.glass-handle {
+  position: absolute;
+  top: 50%; left: var(--split, 50%);
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #111317;
+  display: grid; place-items: center;
+  font-size: 14px; font-weight: 600;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.32);
+  transform: translate(-50%, -50%);
+  cursor: ew-resize;
+  border: 0;
+}
+
+/* ============================================================================
+   2. Geometry: G3 Squircle & Concentric Radii Interactive Lab
+   ============================================================================ */
+.geo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: var(--al-space-xl);
+  align-items: center;
+}
+.geo-panel {
+  border-radius: 14px;
+  padding: var(--al-space-xl);
+  background: var(--al-bg-sunk);
+  border: 1px solid var(--al-border-hairline);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--al-space-m);
+}
+.concentric-demo-wrap {
+  width: 100%;
+  height: 178px;
+  display: grid;
+  place-items: center;
+}
+.concentric-outer {
+  width: 244px;
+  height: 152px;
+  border: 1.5px solid var(--al-accent);
+  background: var(--al-accent-soft);
+  display: flex;
+  transition: border-radius 120ms var(--al-ease-out), padding 120ms var(--al-ease-out);
+}
+.concentric-inner {
+  flex: 1;
+  border: 1.5px solid var(--al-text-primary);
+  background: var(--al-bg-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: border-radius 120ms var(--al-ease-out);
+}
+.slider-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 96px 1fr 48px;
+  align-items: center;
+  gap: var(--al-space-m);
+  font-size: 13px;
+}
+.slider-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--al-accent);
+  cursor: pointer;
+}
+
+/* ============================================================================
+   3. Typography Ladder + Tabular Digits Live Comparison
+   ============================================================================ */
+.type-list { display: flex; flex-direction: column; }
+.type-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--al-space-xl);
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--al-divider);
+}
+.type-row:last-child { border-bottom: 0; }
+.type-meta {
+  text-align: right;
+  font-size: 12px;
+  color: var(--al-text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.tabular-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--al-space-m);
+}
+.tabular-box {
+  border-radius: 14px;
+  padding: var(--al-space-xl);
+  background: var(--al-bg-sunk);
+  border: 1px solid var(--al-border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tabular-readout {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--al-bg-card);
+  border: 1px solid var(--al-border-hairline);
+  align-self: flex-start;
+}
+.tabular-readout.is-prop {
+  font-family: Georgia, "Times New Roman", serif;
+  font-variant-numeric: proportional-nums;
+}
+
+/* ============================================================================
+   4. Spacing Ruler & Click-to-Copy Color Swatches (Atrium Screenshot 3)
+   ============================================================================ */
+.space-color-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.4fr);
+  gap: var(--al-space-2xl);
+  align-items: start;
+}
+.ruler-list { display: flex; flex-direction: column; gap: 10px; }
+.ruler-row {
+  display: grid;
+  grid-template-columns: 38px 1fr 28px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+}
+.ruler-track {
+  height: 18px;
+  display: flex;
+  align-items: center;
+}
+.ruler-bar {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--al-accent);
+  opacity: 0.85;
+}
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.swatch-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--al-border-hairline);
+  background: var(--al-bg-sunk);
+  color: var(--al-text-primary);
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 115ms var(--al-ease-out), border-color 115ms var(--al-ease-out);
+}
+.swatch-btn:hover {
+  border-color: var(--al-accent-border);
+  transform: translateY(-1px);
+}
+.swatch-btn:active { transform: scale(0.98); }
+.swatch-chip {
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--al-border-strong);
+  flex-shrink: 0;
+}
+.swatch-info { min-width: 0; }
+.swatch-info strong { display: block; font-size: 12.5px; font-weight: 600; }
+.swatch-info span {
+  display: block; font-size: 11px; color: var(--al-text-muted);
+  font-family: var(--al-font-mono); overflow: hidden; text-overflow: ellipsis;
+}
+
+/* ============================================================================
+   5. Physics Motion Curve Lab (Atrium Screenshot 4 - Click to Play Real Physics!)
+   ============================================================================ */
+.motion-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--al-space-m);
+}
+.motion-card {
+  border-radius: var(--al-r-panel);
+  padding: var(--al-space-xl);
+  background: var(--al-surface-card);
+  border: 1px solid var(--al-surface-border);
+  box-shadow: var(--al-surface-inset), var(--al-surface-shadow);
+  backdrop-filter: var(--al-surface-blur);
+  -webkit-backdrop-filter: var(--al-surface-blur);
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  transition: border-color 140ms var(--al-ease-out), transform 140ms var(--al-ease-out);
+}
+.motion-card:hover {
+  border-color: var(--al-accent-border);
+  transform: translateY(-2px);
+}
+.motion-card:active { transform: scale(0.99); }
+.motion-card-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.motion-card h3 { margin: 0; font-size: 14.5px; font-weight: 600; }
+.motion-play-tag {
+  font-size: 11px; font-weight: 600;
+  color: var(--al-accent);
+  padding: 2px 8px; border-radius: 99px;
+  background: var(--al-accent-soft);
+}
+.motion-params { font-size: 12px; color: var(--al-text-muted); line-height: 1.45; }
+.motion-svg-wrap {
+  width: 100%; height: 84px;
+  margin-top: 2px;
+}
+.motion-stage {
+  height: 36px;
+  border-radius: 10px;
+  background: var(--al-bg-sunk);
+  border: 1px solid var(--al-border-hairline);
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.motion-actor-dot {
+  width: 22px; height: 22px;
+  border-radius: 7px;
+  background: var(--al-accent);
+  box-shadow: 0 2px 10px var(--al-accent-soft);
+  will-change: transform, opacity;
+}
+
+/* Enter vs Exit Comparator */
+.enter-exit-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--al-space-xl);
+  flex-wrap: wrap;
+}
+.pop-demo-stage {
+  height: 72px;
+  flex: 1;
+  min-width: 240px;
+  border-radius: 14px;
+  background: var(--al-bg-sunk);
+  border: 1px solid var(--al-border-hairline);
+  display: grid;
+  place-items: center;
+}
+.pop-demo-pill {
+  padding: 10px 20px;
+  border-radius: 14px;
+  background: var(--al-accent);
+  color: var(--al-text-on-accent);
+  font-weight: 600;
+  font-size: 13.5px;
+  box-shadow: var(--al-shadow-md);
+  will-change: transform, opacity;
+}
+
+/* ============================================================================
+   6. Components Showcase (Switch, Grouped Card, Table, Progress, Empty, Modal)
+   ============================================================================ */
+.comp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--al-space-xl);
+}
+.group-list { padding: 0; overflow: hidden; }
+.group-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 56px;
+  padding: 12px 16px;
+  position: relative;
+}
+.group-row + .group-row::before {
+  content: ""; position: absolute; top: 0; left: 16px; right: 0; height: 1px;
+  background: var(--al-divider);
+}
+.group-row strong { display: block; font-size: 14.5px; font-weight: 500; }
+.group-row span { display: block; font-size: 12.5px; color: var(--al-text-secondary); margin-top: 2px; }
+
+/* Atrium Physics Switch */
+.al-switch {
+  position: relative;
+  display: inline-flex; align-items: center;
+  width: 44px; height: 26px; padding: 2px;
+  border: 0; border-radius: 999px;
+  background: var(--al-bg-fill);
+  cursor: pointer; flex-shrink: 0;
+  transition: background-color 160ms var(--al-ease-out);
+}
+.al-switch::before { content: ""; position: absolute; inset: -7px -4px; }
+.al-switch[aria-checked="true"] { background: var(--al-accent); }
+.al-switch-knob {
+  width: 22px; height: 22px; border-radius: 999px;
+  background: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.24);
+  transform: translateX(0);
+  transition: transform 360ms var(--al-ease-pop), width 150ms var(--al-ease-out);
+}
+.al-switch[aria-checked="true"] .al-switch-knob { transform: translateX(18px); }
+.al-switch:active .al-switch-knob { width: 27px; }
+.al-switch[aria-checked="true"]:active .al-switch-knob { transform: translateX(13px); }
+
+.al-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 36px; padding: 0 14px;
+  border-radius: 10px; border: 1px solid var(--al-border-hairline);
+  background: var(--al-bg-fill); color: var(--al-text-primary);
+  font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
+  transition: background-color 115ms var(--al-ease-out), transform 90ms var(--al-ease-out);
+}
+.al-btn:hover { background: var(--al-bg-fill-hover); }
+.al-btn:active { transform: scale(0.98); }
+.al-btn.primary {
+  background: var(--al-accent); color: var(--al-text-on-accent); border-color: transparent;
+}
+.al-btn.primary:hover { background: var(--al-accent-hover); }
+.al-kbd {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 22px; height: 22px; padding: 0 5px;
+  border-radius: 6px; border: 1px solid var(--al-border-strong);
+  background: var(--al-bg-sunk); color: var(--al-text-secondary);
+  font-family: var(--al-font-mono); font-size: 11px; font-weight: 600;
+}
+
+/* Table */
+.al-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.al-table th {
+  padding: 10px 12px; text-align: left; font-weight: 600; color: var(--al-text-secondary);
+  border-bottom: 1px solid var(--al-divider);
+}
+.al-table td { padding: 11px 12px; border-bottom: 1px solid var(--al-border-hairline); }
+.al-table tbody tr:last-child td { border-bottom: 0; }
+.al-table tbody tr:hover td { background: var(--al-bg-card-hover); }
+.al-table .is-num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Progress Card */
+.progress-track {
+  height: 5px; border-radius: 99px;
+  background: var(--al-bg-fill); overflow: hidden;
+  margin: 10px 0 8px;
+}
+.progress-fill {
+  height: 100%; border-radius: 99px;
+  background: var(--al-accent);
+  transition: width 240ms linear;
+}
+
+/* Roadmap Cards */
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--al-space-m);
+}
+.roadmap-card {
+  display: flex; flex-direction: column; gap: 10px;
+}
+.roadmap-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.roadmap-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
+.roadmap-swatch { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.tier-badge {
+  font-size: 11.5px; font-weight: 600; padding: 2px 9px; border-radius: 99px;
+  background: var(--al-accent-soft); color: var(--al-accent);
+}
+.roadmap-list {
+  margin: 0; padding-left: 16px;
+  font-size: 12.5px; line-height: 1.55; color: var(--al-text-secondary);
+  display: flex; flex-direction: column; gap: 4px;
+}
+
+/* Modal & Command Palette (Fuyin Split Modal + Pinyin Quick Search) */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 100;
+  display: none; align-items: center; justify-content: center; padding: 24px;
+  background: var(--al-bg-overlay);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.modal-backdrop.is-open { display: flex; }
+.modal-panel {
+  width: min(740px, 94vw);
+  border-radius: var(--al-r-panel);
+  background: var(--al-bg-card);
+  border: 1px solid var(--al-border-strong);
+  box-shadow: var(--al-shadow-lg);
+  overflow: hidden;
+  animation: modal-in 340ms var(--al-ease-pop) both;
+}
+.modal-panel.is-closing { animation: modal-out 125ms var(--al-ease-exit) both; }
+@keyframes modal-in { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+@keyframes modal-out { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(0.95); } }
+
+.split-modal { display: grid; grid-template-columns: 1fr 1fr; }
+.split-visual {
+  padding: 24px;
+  background: linear-gradient(145deg, #102048 0%, #241954 55%, #0c3b66 100%);
+  color: #fff;
+  display: flex; flex-direction: column; justify-content: space-between; min-height: 280px;
+}
+.split-copy {
+  padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+}
+
+/* Command Palette (⌘K) */
+.palette-panel {
+  width: min(540px, 92vw);
+  border-radius: var(--al-r-panel);
+  background: var(--al-bg-card);
+  border: 1px solid var(--al-border-strong);
+  box-shadow: var(--al-shadow-lg);
+  overflow: hidden;
+  animation: modal-in 280ms var(--al-ease-pop) both;
+}
+.palette-input-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--al-divider);
+}
+.palette-input-row input {
+  flex: 1; border: 0; background: transparent; color: var(--al-text-primary);
+  font-family: inherit; font-size: 15px; outline: none; box-shadow: none;
+}
+.palette-input-row input:focus-visible { box-shadow: none; }
+.palette-results { max-height: 320px; overflow-y: auto; padding: 8px; }
+.palette-item {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 12px; border: 0; border-radius: 10px; background: transparent;
+  color: var(--al-text-primary); font-family: inherit; font-size: 13.5px; text-align: left;
+  cursor: pointer;
+}
+.palette-item:hover, .palette-item.is-sel { background: var(--al-accent-soft); color: var(--al-accent); }
+.palette-item small { font-size: 11.5px; color: var(--al-text-muted); }
+
+/* Toast */
+.al-toast {
+  position: fixed;
+  left: 50%; bottom: 24px; z-index: 140;
+  transform: translate(-50%, 12px);
+  opacity: 0; pointer-events: none;
+  padding: 10px 16px;
+  border-radius: var(--al-r-pill);
+  background: var(--al-text-primary);
+  color: var(--al-bg-page);
+  font-size: 13px; font-weight: 500;
+  box-shadow: var(--al-shadow-md);
+  transition: opacity 160ms var(--al-ease-out), transform 220ms var(--al-ease-out);
+}
+.al-toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+details.param-details > summary {
+  cursor: pointer; list-style: none;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 14.5px; font-weight: 600;
+}
+details.param-details > summary::-webkit-details-marker { display: none; }
+
+@media (max-width: 1024px) {
+  .app-sidebar { display: none; }
+  .app-main { margin-left: 0; padding: 20px 16px 80px; }
+  .principles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tier-grid, .geo-grid, .space-color-grid, .comp-grid, .roadmap-grid, .split-modal { grid-template-columns: 1fr; }
+  .motion-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .swatch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .principles-grid, .motion-grid, .tier-cols, .tabular-compare { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aurora-orb { animation: none !important; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+  <div class="aurora-canvas" aria-hidden="true">
+    <div class="aurora-orb a"></div>
+    <div class="aurora-orb b"></div>
+    <div class="aurora-orb c"></div>
+  </div>
+
+  <!-- Fixed Topbar (56px) -->
+  <header class="app-topbar">
+    <div class="brand-lockup">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l8 18H4L12 3z"/><path d="M8.5 14h7"/>
+        </svg>
+      </div>
+      <span class="brand-name">阿良设计语言</span>
+      <span class="brand-ver al-num">v2.0</span>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="unsaved-bar" id="unsavedBar" role="status">
+        <span class="unsaved-dot"></span>
+        <span id="unsavedLabel">未保存</span>
+        <button type="button" class="al-btn" style="min-height:24px;padding:0 8px;font-size:11.5px;border-radius:99px" id="btnRevert">撤销</button>
+        <button type="button" class="al-btn primary" style="min-height:24px;padding:0 10px;font-size:11.5px;border-radius:99px" id="btnSave">保存</button>
+      </div>
+
+      <div class="seg" role="group" aria-label="外观明暗">
+        <button type="button" data-set-theme="system" aria-pressed="false">跟随系统</button>
+        <button type="button" data-set-theme="light" aria-pressed="false">浅色</button>
+        <button type="button" data-set-theme="dark" aria-pressed="true">深色</button>
+      </div>
+
+      <div class="seg" role="group" aria-label="面板材质">
+        <button type="button" data-set-material="classic" aria-pressed="true">经典面板</button>
+        <button type="button" data-set-material="glass" aria-pressed="false">通透玻璃</button>
+      </div>
+
+      <button type="button" class="icon-pill-btn" id="btnAurora" aria-pressed="false" title="切换背景氛围流光">
+        <span>✦ 流光</span>
+      </button>
+
+      <div class="brand-dots" role="group" aria-label="品牌强调色预览">
+        <button type="button" class="brand-dot" data-set-brand="default" aria-pressed="true" style="background:#0A84FF" title="科技蓝（默认 / 蓝四叶草 / 白板 / 主站）"></button>
+        <button type="button" class="brand-dot" data-set-brand="koda" aria-pressed="false" style="background:#10B981" title="翡翠绿（Koda 绿四叶草）"></button>
+        <button type="button" class="brand-dot" data-set-brand="meda" aria-pressed="false" style="background:#3B82F6" title="曜石蓝（MEDA 黑四叶草）"></button>
+      </div>
+
+      <button type="button" class="icon-pill-btn" id="btnPalette" title="快捷键直达搜索 (⌘K)">
+        <span>搜索</span><kbd class="al-kbd">⌘K</kbd>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Left Sidebar (232px) -->
+    <aside class="app-sidebar" aria-label="规范目录">
+      <nav class="nav-list" id="sideNav">
+        <a class="nav-item is-active" href="#sec-principles">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          <span>原则与三级体量</span>
+        </a>
+        <a class="nav-item" href="#sec-material">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg>
+          <span>材质与玻璃对比</span>
+        </a>
+        <a class="nav-item" href="#sec-geometry">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="5"/><rect x="8" y="8" width="8" height="8" rx="2"/></svg>
+          <span>G3 同心圆角</span>
+        </a>
+        <a class="nav-item" href="#sec-typography">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+          <span>排版与等宽数字</span>
+        </a>
+        <a class="nav-item" href="#sec-space-color">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h12M3 17h7"/></svg>
+          <span>间距刻度与色板</span>
+        </a>
+        <a class="nav-item" href="#sec-motion">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17c4 0 5-12 9-12s5 8 9 8"/></svg>
+          <span>物理动效实验室</span>
+        </a>
+        <div class="nav-sep"></div>
+        <a class="nav-item" href="#sec-components">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="10" rx="5"/><circle cx="16" cy="12" r="3"/></svg>
+          <span>组件与快捷交互</span>
+        </a>
+        <a class="nav-item" href="#sec-roadmap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <span>五产品改造路线</span>
+        </a>
+        <a class="nav-item" href="#sec-specs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+          <span>完整参数数值表</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-status">
+        <div class="status-meta">
+          <div class="status-row"><span class="status-dot"></span><span>Aliang DS</span></div>
+          <span class="status-sub" id="sidebarModeLabel">深色 · 经典面板</span>
+        </div>
+        <button type="button" class="al-switch" id="sideGlassSwitch" role="switch" aria-checked="false" aria-label="快捷切换通透玻璃">
+          <span class="al-switch-knob"></span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <div class="workspace-inner">
+        <div class="page-hero">
+          <h1>设计语言</h1>
+          <p>融合 <strong>Atrium</strong> 的工程物理精度（排版阶梯、解析 G3 同心圆角、可打断弹簧与帧预算）与 <strong>浮引</strong> 的人性化交互哲学（双外观双材质、极光流光、用不上的可关掉、键盘直达）。所有演示模块均可直接点击或拖动体验。</p>
+        </div>
+
+        <!-- §0 Principles + L1/L2/L3 Tier Matrix -->
+        <section class="ds-section" id="sec-principles">
+          <div class="ds-section-head">
+            <h2>原则与三级体量分级</h2>
+            <p>统一底层物理与视觉语言，但严格按软件体量分级落地，绝不给轻量小软件硬塞重型侧边栏。</p>
+          </div>
+
+          <div class="principles-grid">
+            <article class="principle-card">
+              <span class="principle-num al-num">01</span>
+              <h3>让位于内容</h3>
+              <p>玻璃、流光与边框只是介质。任何材质与壁纸下，主/次文字必须满足 WCAG AA (≥ 4.5:1) 清晰可读。</p>
+            </article>
+            <article class="principle-card">
+              <span class="principle-num al-num">02</span>
+              <h3>运动像真实物体</h3>
+              <p>可中途打断、帧率无关；弹簧保留速度，出场永远比入场快且不带回弹，超过 500ms 仅限氛围。</p>
+            </article>
+            <article class="principle-card">
+              <span class="principle-num al-num">03</span>
+              <h3>同类事物同一种处理</h3>
+              <p>共享唯一 7 档间距、同心圆角公式、单页单主强调色与等宽数字，绝不为单页另造杂值。</p>
+            </article>
+            <article class="principle-card">
+              <span class="principle-num al-num">04</span>
+              <h3>极简、直达、不打扰</h3>
+              <p>每页 1 个主焦点，低频模块可关掉，浮窗不挡手上的事，支持拼音首字母检索与 Esc 逐层退出。</p>
+            </article>
+          </div>
+
+          <div class="al-card">
+            <div class="ds-section-head-row" style="margin-bottom:14px">
+              <div>
+                <strong style="font-size:15px">三级体量分层落地矩阵（点击切换预览骨架）</strong>
+                <div style="font-size:12.5px;color:var(--al-text-secondary);margin-top:2px">绝不一刀切：轻量小工具保画布干净，展示网站保叙事呼吸，重型工作台启完整双栏。</div>
+              </div>
+              <div class="seg" role="group" aria-label="体量级别">
+                <button type="button" data-tier="L1" aria-pressed="true">L1 轻量专注工具</button>
+                <button type="button" data-tier="L2" aria-pressed="false">L2 展示型网站</button>
+                <button type="button" data-tier="L3" aria-pressed="false">L3 多模块工作台</button>
+              </div>
+            </div>
+
+            <div class="tier-grid">
+              <div class="tier-preview-stage">
+                <div class="wireframe-box" id="tierWireframe"></div>
+                <div>
+                  <div style="font-size:13px;font-weight:600" id="tierApps">代表产品：手写白板、蓝四叶草录制浮窗</div>
+                  <div style="font-size:12px;color:var(--al-text-muted);margin-top:2px" id="tierSummary">核心画布 100% 干净，低频设置收进轻浮层，零固定侧边栏。</div>
+                </div>
+              </div>
+              <div class="tier-cols" id="tierCols"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- §1 Material: Liquid Glass vs Frosted Glass Draggable Comparator -->
+        <section class="ds-section" id="sec-material">
+          <div class="ds-section-head-row">
+            <div class="ds-section-head">
+              <h2>材质</h2>
+              <p>左右拖动分界线对比液态玻璃与磨砂玻璃；切换亮/暗壁纸实测双阈值自适应字色与浅色玻璃 Halo 保底。</p>
+            </div>
+            <div class="seg" role="group" aria-label="预览壁纸明暗">
+              <button type="button" data-wall-btn="dark" aria-pressed="true">暗色壁纸（浅字+黑 Halo）</button>
+              <button type="button" data-wall-btn="light" aria-pressed="false">亮色壁纸（深字+白 Halo）</button>
+            </div>
+          </div>
+
+          <div class="glass-stage" id="glassStage" data-wall="dark" style="--split:50%">
+            <div class="glass-wall dark-wall"></div>
+            <div class="glass-wall light-wall"></div>
+
+            <div class="glass-pill-wrap">
+              <!-- Liquid half -->
+              <div class="glass-half is-liquid">
+                <div class="glass-bar-content">
+                  <div class="glass-dock-icons">
+                    <div class="glass-dock-icon" style="background:linear-gradient(135deg,#0A84FF,#5AC8FA)">蓝</div>
+                    <div class="glass-dock-icon" style="background:linear-gradient(135deg,#10B981,#34D399)">K</div>
+                    <div class="glass-dock-icon" style="background:linear-gradient(135deg,#2563EB,#60A5FA)">M</div>
+                    <div class="glass-dock-icon" style="background:linear-gradient(135deg,#FF9F0A,#FFD60A)">白</div>
+                  </div>
+                  <div>
+                    <strong style="display:block;font-size:14.5px">玻璃之下，内容优先</strong>
+                    <span style="font-size:12px;font-weight:600;opacity:.86">左右拖动对比液态折射与磨砂柔雾 · 字色按亮度自动切换</span>
+                  </div>
+                </div>
+                <div class="glass-bar-content glass-clock al-num">
+                  <strong id="glassClockA">10:24</strong>
+                  <span>2026/12/06</span>
+                </div>
+              </div>
+
+              <!-- Frosted half -->
+              <div class="glass-half is-frosted">
+                <div class="glass-bar-content">
+                  <div class="glass-dock-icons">
+                    <div class="glass-dock-icon" style="background:linear-gradient(135deg,#0A84FF,#5AC8FA)">蓝</div>
+                    <div class="glass-dock-icon" style="background:linear-gradient(135deg,#10B981,#34D399)">K</div>
+                    <div class="glass-dock-icon" style="background:linear-gradient(135deg,#2563EB,#60A5FA)">M</div>
+                    <div class="glass-dock-icon" style="background:linear-gradient(135deg,#FF9F0A,#FFD60A)">白</div>
+                  </div>
+                  <div>
+                    <strong style="display:block;font-size:14.5px">玻璃之下，内容优先</strong>
+                    <span style="font-size:12px;font-weight:600;opacity:.86">左右拖动对比液态折射与磨砂柔雾 · 字色按亮度自动切换</span>
+                  </div>
+                </div>
+                <div class="glass-bar-content glass-clock al-num">
+                  <strong id="glassClockB">10:24</strong>
+                  <span>2026/12/06</span>
+                </div>
+              </div>
+            </div>
+
+            <span class="glass-badge left">液态玻璃</span>
+            <span class="glass-badge right">磨砂玻璃</span>
+            <span class="glass-lum-note al-num" id="glassLumNote">背后亮度 L = 0.24 &lt; 0.42 → 自动启用浅墨字 (96%) + 黑色 32% Halo</span>
+            <div class="glass-divider"></div>
+            <button type="button" class="glass-handle" id="glassHandle" aria-label="拖动对比液态与磨砂玻璃" aria-valuemin="10" aria-valuemax="90" aria-valuenow="50">=</button>
+          </div>
+        </section>
+
+        <!-- §2 Geometry: Analytical G3 & Concentric Radii -->
+        <section class="ds-section" id="sec-geometry">
+          <div class="ds-section-head">
+            <h2>几何与 G3 同心圆角</h2>
+            <p>解析 G3 连续曲率消除直边接点突变；所有嵌套容器严格遵循 <code class="al-num">r_内 = max(R_外 - 边距, 6)</code>。</p>
+          </div>
+
+          <div class="al-card geo-grid">
+            <div class="geo-panel">
+              <svg id="g3Svg" width="180" height="180" viewBox="0 0 180 180" aria-label="解析 G3 圆角轮廓图解">
+                <path id="g3ArcRef" fill="none" stroke="rgba(255,69,58,0.68)" stroke-width="1.6" stroke-dasharray="4 3"/>
+                <path id="g3Path" fill="var(--al-accent-soft)" stroke="var(--al-accent)" stroke-width="2.2"/>
+              </svg>
+              <div style="text-align:center">
+                <strong style="font-size:14px">解析 G3 超椭圆轮廓</strong>
+                <div style="font-size:12px;color:var(--al-text-secondary);margin-top:2px">接点 κ = 0 且 dκ/ds = 0（红虚线为普通圆弧对比）</div>
+              </div>
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--al-text-secondary);cursor:pointer">
+                <input type="checkbox" id="chkShowArc" checked style="accent-color:var(--al-accent)"> 显示普通圆弧对比虚线
+              </label>
+            </div>
+
+            <div class="geo-panel" style="align-items:stretch">
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <strong class="al-num" id="concentricFormula" style="font-size:16px">R 24 − 边距 14 = r 10</strong>
+                <span class="tier-badge al-num" id="concentricGuard">同心合规</span>
+              </div>
+
+              <div class="concentric-demo-wrap">
+                <div class="concentric-outer" id="concentricOuter" style="border-radius:24px;padding:14px">
+                  <div class="concentric-inner" id="concentricInner" style="border-radius:10px">
+                    <strong class="al-num" id="innerRadiusReadout" style="font-size:15px">r_内 = 10px</strong>
+                    <span style="font-size:12px;color:var(--al-text-secondary)">内外角部中心对齐，留白均匀</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="slider-row">
+                <span>外层圆角 R</span>
+                <input type="range" id="rangeOuterR" min="14" max="36" value="24">
+                <span class="al-num" id="valOuterR" style="text-align:right;font-weight:600">24px</span>
+              </div>
+              <div class="slider-row">
+                <span>内外边距 m</span>
+                <input type="range" id="rangePad" min="4" max="24" step="2" value="14">
+                <span class="al-num" id="valPad" style="text-align:right;font-weight:600">14px</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- §3 Typography + Live Tabular Numbers -->
+        <section class="ds-section" id="sec-typography">
+          <div class="ds-section-head">
+            <h2>排版与等宽数字</h2>
+            <p>MiSans 三个字重（禁止伪粗体）。单界面最多三档字号；主次先用透明度区分，再用字号，最后才用字重；数字一律等宽。</p>
+          </div>
+
+          <div class="al-card group-list">
+            <div class="type-list">
+              <div class="type-row">
+                <span class="al-num" style="font-size:30px;line-height:38px;font-weight:600;letter-spacing:-0.01em">玻璃之下，内容优先 Aa 0123</span>
+                <span class="type-meta al-num">Large Title · 30px / 600</span>
+              </div>
+              <div class="type-row">
+                <span class="al-num" style="font-size:20px;line-height:26px;font-weight:600">玻璃之下，内容优先 Aa 0123</span>
+                <span class="type-meta al-num">Title · 20px / 600</span>
+              </div>
+              <div class="type-row">
+                <span class="al-num" style="font-size:15px;line-height:21px;font-weight:600">玻璃之下，内容优先 Aa 0123</span>
+                <span class="type-meta al-num">Value · 15px / 600 tnum</span>
+              </div>
+              <div class="type-row">
+                <span class="al-num" style="font-size:15px;line-height:21px;font-weight:500">玻璃之下，内容优先 Aa 0123</span>
+                <span class="type-meta al-num">Row · 15px / 500</span>
+              </div>
+              <div class="type-row">
+                <span class="al-num" style="font-size:14px;line-height:20px;font-weight:400">玻璃之下，内容优先 Aa 0123</span>
+                <span class="type-meta al-num">Body · 14px / 400</span>
+              </div>
+              <div class="type-row">
+                <span class="al-num" style="font-size:13px;line-height:18px;font-weight:600;color:var(--al-text-secondary)">玻璃之下，内容优先 Aa 0123</span>
+                <span class="type-meta al-num">Section · 13px / 600</span>
+              </div>
+              <div class="type-row">
+                <span class="al-num" style="font-size:13px;line-height:19px;font-weight:400;color:var(--al-text-secondary)">玻璃之下，内容优先 Aa 0123</span>
+                <span class="type-meta al-num">Note · 13px / 400</span>
+              </div>
+              <div class="type-row">
+                <span class="al-num" style="font-size:12px;line-height:16px;font-weight:500;color:var(--al-text-muted)">玻璃之下，内容优先 Aa 0123</span>
+                <span class="type-meta al-num">Footnote · 12px / 500</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="al-card">
+            <div class="ds-section-head-row" style="margin-bottom:12px">
+              <div>
+                <strong style="font-size:14.5px">等宽数字实时跳动对比（tabular-nums）</strong>
+                <div style="font-size:12.5px;color:var(--al-text-secondary);margin-top:2px">观察右侧外框宽度：开启等宽数字后，录制计时、导出进度、粉丝数刷新绝不左右抖动。</div>
+              </div>
+              <button type="button" class="al-btn" id="btnToggleTicker">暂停跳动</button>
+            </div>
+            <div class="tabular-compare">
+              <div class="tabular-box">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <strong style="font-size:13px;color:var(--al-status-ok)">✓ 开启 tabular-nums（强制规范）</strong>
+                  <span style="font-size:11.5px;color:var(--al-text-muted)">宽度锁死 · 零抖动</span>
+                </div>
+                <div class="tabular-readout al-num" id="tickTabular">00:14.28 · 64.8%</div>
+              </div>
+              <div class="tabular-box">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <strong style="font-size:13px;color:var(--al-status-err)">✕ 未开启等宽数字（反例）</strong>
+                  <span style="font-size:11.5px;color:var(--al-text-muted)">数字 1 与 8 宽度不等导致抖动</span>
+                </div>
+                <div class="tabular-readout is-prop" id="tickProp">00:14.28 · 64.8%</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- §4 Spacing Ruler & Color Swatches -->
+        <section class="ds-section" id="sec-space-color">
+          <div class="ds-section-head">
+            <h2>间距与色彩</h2>
+            <p>间距只用唯一 7 档刻度；同一界面只允许一个主强调色，其余全部为中性灰。点击任意色块复制色值与 Token。</p>
+          </div>
+
+          <div class="al-card space-color-grid">
+            <div class="ruler-list" id="rulerList"></div>
+            <div class="swatch-grid" id="swatchGrid"></div>
+          </div>
+        </section>
+
+        <!-- §5 Physics Motion Lab (Click to Play Real ODE Springs & Easings!) -->
+        <section class="ds-section" id="sec-motion">
+          <div class="ds-section-head">
+            <h2>物理动效实验室</h2>
+            <p>所有曲线均按 Atrium 闭式方程实时计算。<strong>点击任意一张卡片即可真实播放动画</strong>，连点支持中途打断且位置连续。</p>
+          </div>
+
+          <div class="motion-grid" id="motionGrid"></div>
+
+          <div class="al-card enter-exit-bar">
+            <div style="max-width:360px">
+              <strong style="font-size:15px">入场 vs 出场非对称法则</strong>
+              <p style="margin:6px 0 12px;font-size:13px;color:var(--al-text-secondary);line-height:1.5">入场用 <code class="al-num">kPop 360ms</code>（0.92 → 1 轻弹），出场用 <code class="al-num">EaseOut 125ms</code>（1 → 0.95 干脆无回弹）。</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="button" class="al-btn primary" id="btnDemoEnter">播放入场 kPop (360ms)</button>
+                <button type="button" class="al-btn" id="btnDemoExit">播放出场 EaseOut (125ms)</button>
+              </div>
+            </div>
+            <div class="pop-demo-stage">
+              <div class="pop-demo-pill" id="popDemoPill">浮层面板 · 点击左侧体验进出对比</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- §6 Components & Fuyin Human-Centered Interaction -->
+        <section class="ds-section" id="sec-components">
+          <div class="ds-section-head">
+            <h2>标准组件与浮引式交互范式</h2>
+            <p>覆盖分组设置卡片、「用不上的可关掉」、未保存顶栏态、分栏玻璃弹窗、等宽数字表格、进度卡片与空状态。</p>
+          </div>
+
+          <div class="comp-grid">
+            <!-- Grouped Settings Card + Optional Module Switch -->
+            <div class="al-card group-list">
+              <div class="group-row">
+                <div>
+                  <strong>启用低频实验模块（用不上的可关掉）</strong>
+                  <span>借鉴浮引工具箱：关闭后立即从工作区隐藏，减少视觉噪音</span>
+                </div>
+                <button type="button" class="al-switch" id="swOptionalMod" role="switch" aria-checked="true" aria-label="启用低频实验模块">
+                  <span class="al-switch-knob"></span>
+                </button>
+              </div>
+              <div class="group-row" id="optionalModuleRow">
+                <div>
+                  <strong>高级渲染探针 · 帧耗时监视</strong>
+                  <span class="al-num">目标：slowest paint ≤ 4ms · longest gap ≤ 20ms</span>
+                </div>
+                <span class="tier-badge al-num">已启用</span>
+              </div>
+              <div class="group-row">
+                <div>
+                  <strong>触发顶栏「未保存修改态」</strong>
+                  <span>改动参数后在顶栏右侧淡入撤销/保存，保存后 1.6s 淡出</span>
+                </div>
+                <button type="button" class="al-btn" id="btnTriggerDirty">模拟修改</button>
+              </div>
+              <div class="group-row">
+                <div>
+                  <strong>浮引风格左右分栏玻璃弹窗</strong>
+                  <span>支持 Esc 关闭、点击遮罩关闭与 1 / N 左右翻页</span>
+                </div>
+                <button type="button" class="al-btn primary" id="btnOpenModal">打开弹窗</button>
+              </div>
+            </div>
+
+            <!-- Progress Card + Empty State -->
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div class="al-card">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <strong style="font-size:14.5px">长任务进度卡片（Koda 渲染导出）</strong>
+                  <span class="al-num" id="progPct" style="font-size:15px;font-weight:600;color:var(--al-accent)">68%</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" id="progFill" style="width:68%"></div></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+                  <span id="progStage" style="font-size:12.5px;color:var(--al-text-secondary)">正在合成第 08 幕字幕与音效轨…</span>
+                  <button type="button" class="al-btn" id="btnRunProg" style="min-height:30px;padding:0 10px;font-size:12px">模拟推进</button>
+                </div>
+              </div>
+
+              <div class="al-card" style="text-align:center;padding:22px 16px;display:flex;flex-direction:column;align-items:center;gap:6px">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--al-text-muted)" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 12h8"/></svg>
+                <strong style="font-size:16px">还没有导入本期口播大纲</strong>
+                <span style="font-size:12.5px;color:var(--al-text-secondary)">空状态规范：1 句结论 + 1 句说明 + 最多 1 个主动作，不放多余大图。</span>
+                <button type="button" class="al-btn primary" style="margin-top:6px" onclick="showToast('已触发主动作：从 MEDA 导入大纲')">从 MEDA 导入大纲</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Standard Data Table -->
+          <div class="al-card group-list">
+            <table class="al-table">
+              <thead>
+                <tr>
+                  <th>产品线</th>
+                  <th>体量分级</th>
+                  <th>唯一主强调色（浅 / 深）</th>
+                  <th class="is-num">目标帧预算</th>
+                  <th class="is-num">最小主热区</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>手写白板 CloverBoard</strong></td>
+                  <td>L1 轻量专注</td>
+                  <td class="al-num">#007AFF / #0A84FF</td>
+                  <td class="is-num">≤ 4.0 ms</td>
+                  <td class="is-num">40 × 40 px</td>
+                </tr>
+                <tr>
+                  <td><strong>蓝四叶草录制台</strong></td>
+                  <td>L1 浮窗 + L3 主台</td>
+                  <td class="al-num">#007AFF / #0A84FF</td>
+                  <td class="is-num">≤ 4.0 ms</td>
+                  <td class="is-num">40 × 40 px</td>
+                </tr>
+                <tr>
+                  <td><strong>Koda 绿四叶草</strong></td>
+                  <td>L3 重型工作台</td>
+                  <td class="al-num">#059669 / #10B981</td>
+                  <td class="is-num">≤ 4.0 ms</td>
+                  <td class="is-num">40 × 40 px</td>
+                </tr>
+                <tr>
+                  <td><strong>MEDA 黑四叶草</strong></td>
+                  <td>L3 重型工作台</td>
+                  <td class="al-num">#2563EB / #3B82F6</td>
+                  <td class="is-num">≤ 4.0 ms</td>
+                  <td class="is-num">40 × 40 px</td>
+                </tr>
+                <tr>
+                  <td><strong>个人网站 aiopc.cc.cd</strong></td>
+                  <td>L2 展示网站</td>
+                  <td class="al-num">#007AFF / #0A84FF</td>
+                  <td class="is-num">60 fps</td>
+                  <td class="is-num">40 × 40 px</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- §7 Five Products Gap Analysis & Roadmap -->
+        <section class="ds-section" id="sec-roadmap">
+          <div class="ds-section-head-row">
+            <div class="ds-section-head">
+              <h2>五款现有产品差距诊断与改造路线图</h2>
+              <p>基于 2026-12-06 实机代码核验，暂未修改任何业务代码，待老板拍板后按 P0 → P1 逐个落地。</p>
+            </div>
+            <div class="seg" role="group" aria-label="路线图阶段筛选">
+              <button type="button" data-phase="p0" aria-pressed="true">P0 优先止血</button>
+              <button type="button" data-phase="p1" aria-pressed="false">P1 体验跃升</button>
+            </div>
+          </div>
+
+          <div class="roadmap-grid" id="roadmapGrid"></div>
+        </section>
+
+        <!-- §8 Detailed Parameter Tables (Collapsible like Atrium) -->
+        <section class="ds-section" id="sec-specs">
+          <div class="al-card">
+            <details class="param-details" open>
+              <summary>
+                <span>完整参数数值表（直接对齐 design-tokens.css）</span>
+                <span style="font-size:12px;color:var(--al-text-muted);font-weight:500">点击展开 / 收起</span>
+              </summary>
+              <div style="margin-top:16px;overflow-x:auto">
+                <table class="al-table">
+                  <thead>
+                    <tr>
+                      <th>类别</th>
+                      <th>参数项</th>
+                      <th>标准值</th>
+                      <th>说明</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>动效</td><td><code>kPop</code> 弹簧</td><td class="al-num">T=0.36s · b=0.38 · ζ=0.62</td><td>弹出面板 0.92→1，峰值 1.0067，160ms 同步淡入</td></tr>
+                    <tr><td>动效</td><td><code>kSmooth</code> 弹簧</td><td class="al-num">T=0.48s · b=0.23 · ζ=0.77</td><td>状态圆环、音量/进度填充，超调 &lt; 5%</td></tr>
+                    <tr><td>动效</td><td>弹出关闭</td><td class="al-num">缩放 130ms · 淡出 120ms</td><td>1→0.95 三次缓出，绝不带回弹</td></tr>
+                    <tr><td>材质</td><td>亮/暗字色切换阈值</td><td class="al-num">&gt; 0.50 深字 / &lt; 0.42 浅字</td><td>迟滞区间防闪烁，450ms 缓出过渡</td></tr>
+                    <tr><td>材质</td><td>浅色玻璃最低底膜</td><td class="al-num">磨砂 0.76 / 液态 0.56</td><td>配 1px 顶高光 + 外微描边 + 白色 35% Halo</td></tr>
+                    <tr><td>几何</td><td>同心圆角公式</td><td class="al-num">r_内 = max(R_外 - 边距, 6)</td><td>外 R24 + 边距 14 → 内 r10；最小保底 6px</td></tr>
+                    <tr><td>热区</td><td>主 / 次点击区域</td><td class="al-num">≥ 40×40 / ≥ 32×30 px</td><td>全面高于 WCAG 2.2 的 24×24 底线</td></tr>
+                    <tr><td>帧预算</td><td>绘制与帧间隔</td><td class="al-num">paint ≤ 4ms · gap ≤ 20ms</td><td>60Hz 每帧 16.7ms；仅动 transform &amp; opacity</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Split Glass Modal (Fuyin Paradigm) -->
+  <div class="modal-backdrop" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel" id="demoModalPanel">
+      <div class="split-modal">
+        <div class="split-visual">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="al-num" style="font-size:12px;opacity:.85" id="modalSlideBadge">01 / 03 · 浮引式分栏模态框</span>
+            <span style="font-size:11.5px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,0.16)">Esc 关闭</span>
+          </div>
+          <div>
+            <div style="font-size:22px;font-weight:600;margin-bottom:6px" id="modalVisTitle">键位直达 · 不离开键盘</div>
+            <div style="font-size:13px;opacity:.82;line-height:1.5" id="modalVisDesc">按 ⌘K 或热键唤起居中玻璃面板，拼音首字母秒搜任意模块，Enter 直达。</div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <span style="padding:4px 10px;border-radius:8px;background:rgba(255,255,255,0.16);font-size:12px;font-family:var(--al-font-mono)">⌘ K</span>
+            <span style="padding:4px 10px;border-radius:8px;background:rgba(255,255,255,0.16);font-size:12px;font-family:var(--al-font-mono)">1 ~ 0</span>
+            <span style="padding:4px 10px;border-radius:8px;background:rgba(255,255,255,0.16);font-size:12px;font-family:var(--al-font-mono)">Esc</span>
+          </div>
+        </div>
+        <div class="split-copy">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+              <span style="font-size:12px;color:var(--al-text-muted)" id="modalKicker">标准交互范式</span>
+              <button type="button" class="al-btn" id="btnCloseModal" style="min-height:30px;width:30px;padding:0;border-radius:50%" aria-label="关闭弹窗">×</button>
+            </div>
+            <h3 id="modalTitle" style="margin:0 0 8px;font-size:20px;font-weight:600">浮引式左右分栏预览模态框</h3>
+            <p id="modalBody" style="margin:0;font-size:13.5px;line-height:1.6;color:var(--al-text-secondary)">入场采用 kPop 弹性缩放（0.92 → 1）与 160ms 淡入；关闭采用 125ms 三次缓出无回弹。支持点击遮罩、右上角关闭钮与 Esc 优先退出栈。</p>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--al-divider)">
+            <button type="button" class="al-btn primary" id="btnModalAction">复制规范摘要</button>
+            <div style="display:flex;align-items:center;gap:8px">
+              <button type="button" class="al-btn" id="btnModalPrev" style="min-height:30px;width:30px;padding:0;border-radius:50%" aria-label="上一页">←</button>
+              <span class="al-num" id="modalCounter" style="font-size:12.5px;color:var(--al-text-secondary)">1 / 3</span>
+              <button type="button" class="al-btn" id="btnModalNext" style="min-height:30px;width:30px;padding:0;border-radius:50%" aria-label="下一页">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette (⌘K Pinyin / Initial Quick Search) -->
+  <div class="modal-backdrop" id="paletteModal" role="dialog" aria-modal="true" aria-label="快捷首字母检索">
+    <div class="palette-panel">
+      <div class="palette-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--al-text-muted)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="paletteInput" placeholder="输入中文或拼音首字母（如 cz 材质 / dx 动效 / kd Koda / wb 白板）…" autocomplete="off">
+        <kbd class="al-kbd">Esc</kbd>
+      </div>
+      <div class="palette-results" id="paletteResults"></div>
+    </div>
+  </div>
+
+  <div class="al-toast" id="alToast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const $ = (s, ctx = document) => ctx.querySelector(s);
+  const $$ = (s, ctx = document) => [...ctx.querySelectorAll(s)];
+
+  /* ================= Toast ================= */
+  let toastTimer = null;
+  window.showToast = (msg) => {
+    const el = $('#alToast');
+    el.textContent = msg;
+    el.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('is-show'), 2200);
+  };
+
+  /* ================= Theme / Material / Aurora / Brand Switchers ================= */
+  function syncThemeControls() {
+    const mode = root.getAttribute('data-theme-mode') || 'dark';
+    const actual = root.getAttribute('data-theme') || 'dark';
+    const mat = root.getAttribute('data-material') || 'classic';
+    const aurora = root.getAttribute('data-aurora') || 'off';
+    const brand = root.getAttribute('data-brand') || 'default';
+
+    $$('[data-set-theme]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setTheme === mode)));
+    $$('[data-set-material]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setMaterial === mat)));
+    $$('[data-set-brand]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setBrand === brand)));
+    $('#btnAurora').setAttribute('aria-pressed', String(aurora === 'on'));
+    $('#sideGlassSwitch').setAttribute('aria-checked', String(mat === 'glass'));
+
+    const themeTxt = mode === 'system' ? `跟随系统(${actual === 'dark' ? '深' : '浅'})` : (actual === 'dark' ? '深色' : '浅色');
+    const matTxt = mat === 'glass' ? '通透玻璃' : '经典面板';
+    $('#sidebarModeLabel').textContent = `${themeTxt} · ${matTxt}`;
+    renderSwatches();
+  }
+
+  function applyTheme(mode) {
+    const dark = mode === 'dark' || (mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-theme-mode', mode);
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    try { localStorage.setItem('al.ds.theme', mode); } catch (e) {}
+    syncThemeControls();
+  }
+  function applyMaterial(mat) {
+    root.setAttribute('data-material', mat);
+    if (mat === 'glass' && root.getAttribute('data-aurora') !== 'on') {
+      root.setAttribute('data-aurora', 'on');
+      try { localStorage.setItem('al.ds.aurora', 'on'); } catch (e) {}
+    }
+    try { localStorage.setItem('al.ds.material', mat); } catch (e) {}
+    syncThemeControls();
+  }
+  function applyAurora(on) {
+    root.setAttribute('data-aurora', on ? 'on' : 'off');
+    try { localStorage.setItem('al.ds.aurora', on ? 'on' : 'off'); } catch (e) {}
+    syncThemeControls();
+  }
+  function applyBrand(brand) {
+    root.setAttribute('data-brand', brand);
+    try { localStorage.setItem('al.ds.brand', brand); } catch (e) {}
+    syncThemeControls();
+  }
+
+  $$('[data-set-theme]').forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.setTheme)));
+  $$('[data-set-material]').forEach(b => b.addEventListener('click', () => applyMaterial(b.dataset.setMaterial)));
+  $$('[data-set-brand]').forEach(b => b.addEventListener('click', () => applyBrand(b.dataset.setBrand)));
+  $('#btnAurora').addEventListener('click', () => applyAurora(root.getAttribute('data-aurora') !== 'on'));
+  $('#sideGlassSwitch').addEventListener('click', () => applyMaterial(root.getAttribute('data-material') === 'glass' ? 'classic' : 'glass'));
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    if (root.getAttribute('data-theme-mode') === 'system') applyTheme('system');
+  });
+
+  /* ================= Sidebar Scroll Spy ================= */
+  const navLinks = $$('#sideNav .nav-item');
+  const sections = navLinks.map(a => $(a.getAttribute('href'))).filter(Boolean);
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        const id = '#' + en.target.id;
+        navLinks.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === id));
+      }
+    });
+  }, { rootMargin: '-20% 0px -65% 0px' });
+  sections.forEach(s => io.observe(s));
+
+  /* ================= L1 / L2 / L3 Tier Matrix ================= */
+  const TIERS = {
+    L1: {
+      apps: '代表产品：手写白板、蓝四叶草「录制提词浮窗」、桌面小组件',
+      summary: '核心画布与提词区 100% 干净不打扰；低频设置收进轻浮层，绝不硬塞固定左侧导航栏。',
+      wireframe: `<div class="wf-float-bar"><i></i><i></i><i></i></div><div class="wf-canvas-hint">100% 干净无边界画布 / 悬浮提词区<br><span style="font-size:11px;opacity:.75">仅顶部轻胶囊 + Esc 关闭轻浮层</span></div>`,
+      must: ['底层 CSS Token（同心圆角、7 档间距）', '字体栈与等宽数字 tabular-nums', 'WCAG AA 对比度与点击热区 ≥ 40px', '物理动效（kPop 进 / 125ms 快出）', 'Esc 逐层退出与清晰快捷键'],
+      keep: ['业务专属画布底色（护眼米黄/黑板绿）', '小巧居中/贴边浮窗不挡手上的事', '浮层可选磨砂玻璃随画布深浅切字色'],
+      forbid: ['严禁硬塞固定左侧导航栏', '严禁堆砌复杂流光设置面板', '严禁遮挡核心绘图/提词视野']
+    },
+    L2: {
+      apps: '代表产品：个人网站（aiopc.cc.cd）、Koda / MEDA / Noda 产品独立页',
+      summary: '保留网站叙事节奏与视觉呼吸感；统一字号阶梯、大圆角卡片、浅/深阅读模式与动效节奏。',
+      wireframe: `<div style="flex:1;display:flex;flex-direction:column"><div style="height:24px;border-bottom:1px solid var(--al-divider);display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:var(--al-bg-sidebar)"><span class="wf-pill on" style="width:28px"></span><div style="display:flex;gap:6px"><span class="wf-pill" style="width:18px"></span><span class="wf-pill" style="width:18px"></span></div></div><div style="padding:12px;display:flex;flex-direction:column;gap:8px;flex:1"><div style="height:44px;border-radius:10px;background:linear-gradient(120deg,var(--al-accent-soft),transparent);border:1px solid var(--al-accent-border)"></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;flex:1"><div class="wf-card"></div><div class="wf-card"></div><div class="wf-card"></div></div></div></div>`,
+      must: ['共享字体栈、字号阶梯与等宽数字', '同心圆角卡片与 7 档间距', '正文与 CTA 单一主强调色', '自适应双色调毛玻璃顶栏（on-light）', '分栏玻璃预览模态框 + Esc 关闭'],
+      keep: ['深空 Hero 与柔和极光氛围层', '双段式情绪节律（深空首屏 + 浅纸正文）', '非对称产品展示叙事布局'],
+      forbid: ['严禁正文多高饱和主色混战', '严禁锁死暗色不给浅色阅读保底', '严禁 1.14x 等暴力放大悬停效果']
+    },
+    L3: {
+      apps: '代表产品：MEDA、Koda、蓝四叶草「口播管理主台」、Noda 工作台',
+      summary: '完整启用双栏/三列工作台骨架、双外观双材质切换、「用不上的可关掉」开关与 ⌘K 拼音首字母直达。',
+      wireframe: `<div class="wf-sidebar"><div class="wf-pill on"></div><div class="wf-pill"></div><div class="wf-pill"></div><div class="wf-pill" style="margin-top:auto"></div></div><div class="wf-main"><div style="height:18px;width:45%;border-radius:6px;background:var(--al-bg-fill)"></div><div class="wf-card"></div><div class="wf-card"></div></div>`,
+      must: ['56px 顶栏 + 232px 左侧胶囊导航', 'R24 大圆角分组设置卡片纵向流式排布', '跟随系统 / 浅色 / 深色 + 经典 / 通透玻璃', '「用不上的可关掉」低频模块开关', '⌘K 拼音首字母直达 + 未保存修改态'],
+      keep: ['右侧 320px 检查器（窄屏自动折行）', '各产品线独立单一品牌主色（Koda 绿 / MEDA 蓝）', '长任务专注场景默认经典实色保流畅'],
+      forbid: ['严禁 40+ CSS 碎片与 !important 补丁', '严禁同页多高饱和主色撞车', '严禁单按 Esc 直接退出主窗口']
+    }
+  };
+  function renderTier(key) {
+    const t = TIERS[key];
+    $$('[data-tier]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tier === key)));
+    $('#tierWireframe').innerHTML = t.wireframe;
+    $('#tierApps').textContent = t.apps;
+    $('#tierSummary').textContent = t.summary;
+    $('#tierCols').innerHTML = `
+      <div class="tier-col"><h4 style="color:var(--al-status-ok)">✓ 强制统一项</h4><ul>${t.must.map(x => `<li>${x}</li>`).join('')}</ul></div>
+      <div class="tier-col"><h4 style="color:var(--al-accent)">◎ 弹性保留项</h4><ul>${t.keep.map(x => `<li>${x}</li>`).join('')}</ul></div>
+      <div class="tier-col"><h4 style="color:var(--al-status-err)">✕ 明确禁止项</h4><ul>${t.forbid.map(x => `<li>${x}</li>`).join('')}</ul></div>
+    `;
+  }
+  $$('[data-tier]').forEach(b => b.addEventListener('click', () => renderTier(b.dataset.tier)));
+  renderTier('L1');
+
+  /* ================= 1. Liquid vs Frosted Glass Draggable Split ================= */
+  const glassStage = $('#glassStage');
+  const glassHandle = $('#glassHandle');
+  let splitPct = 50;
+  function setSplit(pct) {
+    splitPct = Math.max(10, Math.min(90, pct));
+    glassStage.style.setProperty('--split', splitPct.toFixed(1) + '%');
+    glassHandle.setAttribute('aria-valuenow', String(Math.round(splitPct)));
+  }
+  function updateSplitFromClientX(clientX) {
+    const r = glassStage.getBoundingClientRect();
+    setSplit(((clientX - r.left) / r.width) * 100);
+  }
+  let draggingGlass = false;
+  glassStage.addEventListener('pointerdown', (e) => {
+    draggingGlass = true;
+    glassStage.setPointerCapture(e.pointerId);
+    updateSplitFromClientX(e.clientX);
+  });
+  glassStage.addEventListener('pointermove', (e) => { if (draggingGlass) updateSplitFromClientX(e.clientX); });
+  glassStage.addEventListener('pointerup', () => { draggingGlass = false; });
+  glassHandle.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); setSplit(splitPct - 4); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); setSplit(splitPct + 4); }
+  });
+  $$('[data-wall-btn]').forEach(b => b.addEventListener('click', () => {
+    const wall = b.dataset.wallBtn;
+    $$('[data-wall-btn]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.wallBtn === wall)));
+    glassStage.setAttribute('data-wall', wall);
+    $('#glassLumNote').textContent = wall === 'light'
+      ? '背后亮度 L = 0.84 > 0.50 → 自动切换深墨字 (#111317) + 白色 35% Halo + 磨砂 0.78 底膜'
+      : '背后亮度 L = 0.24 < 0.42 → 自动启用浅墨字 (96%) + 黑色 32% Halo';
+  }));
+  function updateGlassClock() {
+    const d = new Date();
+    const hh = String(d.getHours()).padStart(2, '0');
+    const mm = String(d.getMinutes()).padStart(2, '0');
+    const str = `${hh}:${mm}`;
+    $('#glassClockA').textContent = str;
+    $('#glassClockB').textContent = str;
+  }
+  updateGlassClock();
+  setInterval(updateGlassClock, 15000);
+
+  /* ================= 2. Analytical G3 Squircle & Concentric Lab ================= */
+  function buildG3Path(size, R) {
+    // Atrium §2.3 exact implicit equation: f(t) = t^4 / (a + (1 - a) t^2), f(u)+f(v)=1
+    const half = size / 2;
+    const r = Math.min(R, half);
+    const L = Math.min(1.6 * r, half);
+    const vMid = 1 - (1 - Math.SQRT1_2) * (r / L);
+    const a = Math.max(0.02, (2 * Math.pow(vMid, 4) - vMid * vMid) / (1 - vMid * vMid));
+    const f = (t) => Math.pow(t, 4) / (a + (1 - a) * t * t);
+    // Solve f(y) = target for y in [0,1] via quadratic in y^2: y^4 - target*(1-a)*y^2 - target*a = 0
+    const invF = (val) => {
+      if (val <= 0) return 0;
+      if (val >= 1) return 1;
+      const b = -val * (1 - a);
+      const c = -val * a;
+      const disc = b * b - 4 * c;
+      const y2 = (-b + Math.sqrt(Math.max(0, disc))) / 2;
+      return Math.sqrt(Math.max(0, Math.min(1, y2)));
+    };
+    const steps = 28;
+    const cornerPts = [];
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps;
+      const v = invF(1 - f(u));
+      cornerPts.push([u * L, v * L]);
+    }
+    const pad = 14;
+    const x0 = pad, y0 = pad, x1 = pad + size, y1 = pad + size;
+    const pts = [];
+    // Top-right corner
+    cornerPts.forEach(([dx, dy]) => pts.push([x1 - L + dx, y0 + L - dy]));
+    // Bottom-right
+    [...cornerPts].reverse().forEach(([dx, dy]) => pts.push([x1 - L + dx, y1 - L + dy]));
+    // Bottom-left
+    cornerPts.forEach(([dx, dy]) => pts.push([x0 + L - dx, y1 - L + dy]));
+    // Top-left
+    [...cornerPts].reverse().forEach(([dx, dy]) => pts.push([x0 + L - dx, y0 + L - dy]));
+    return 'M ' + pts.map(p => `${p[0].toFixed(2)} ${p[1].toFixed(2)}`).join(' L ') + ' Z';
+  }
+  function buildArcRectPath(size, R) {
+    const p = 14, r = Math.min(R, size / 2);
+    const x0 = p, y0 = p, x1 = p + size, y1 = p + size;
+    return `M ${x0 + r} ${y0} H ${x1 - r} A ${r} ${r} 0 0 1 ${x1} ${y0 + r} V ${y1 - r} A ${r} ${r} 0 0 1 ${x1 - r} ${y1} H ${x0 + r} A ${r} ${r} 0 0 1 ${x0} ${y1 - r} V ${y0 + r} A ${r} ${r} 0 0 1 ${x0 + r} ${y0} Z`;
+  }
+  function updateGeometry() {
+    const R = Number($('#rangeOuterR').value);
+    const pad = Number($('#rangePad').value);
+    const raw = R - pad;
+    const inner = Math.max(raw, 6);
+    $('#valOuterR').textContent = `${R}px`;
+    $('#valPad').textContent = `${pad}px`;
+    $('#concentricOuter').style.borderRadius = `${R}px`;
+    $('#concentricOuter').style.padding = `${pad}px`;
+    $('#concentricInner').style.borderRadius = `${inner}px`;
+    $('#innerRadiusReadout').textContent = `r_内 = ${inner}px`;
+    $('#concentricFormula').textContent = raw < 6
+      ? `max(R ${R} − 边距 ${pad}, 6) = r 6`
+      : `R ${R} − 边距 ${pad} = r ${inner}`;
+    $('#concentricGuard').textContent = raw < 6 ? '触发最小保底 r = 6' : '同心合规';
+
+    // Scale G3 showcase box with R
+    const g3R = Math.max(26, R * 1.9);
+    $('#g3Path').setAttribute('d', buildG3Path(152, g3R));
+    $('#g3ArcRef').setAttribute('d', buildArcRectPath(152, g3R));
+  }
+  $('#rangeOuterR').addEventListener('input', updateGeometry);
+  $('#rangePad').addEventListener('input', updateGeometry);
+  $('#chkShowArc').addEventListener('change', (e) => {
+    $('#g3ArcRef').style.opacity = e.target.checked ? '1' : '0';
+  });
+  updateGeometry();
+
+  /* ================= 3. Tabular Numbers Live Ticker ================= */
+  let tickRunning = true;
+  let tickStep = 0;
+  setInterval(() => {
+    if (!tickRunning) return;
+    tickStep++;
+    const sec = (10 + (tickStep * 0.09) % 49).toFixed(2).padStart(5, '0');
+    const pct = (11.1 + ((tickStep * 7.3) % 88.8)).toFixed(1).padStart(4, '0');
+    const txt = `00:${sec} · ${pct}%`;
+    $('#tickTabular').textContent = txt;
+    $('#tickProp').textContent = txt;
+  }, 110);
+  $('#btnToggleTicker').addEventListener('click', () => {
+    tickRunning = !tickRunning;
+    $('#btnToggleTicker').textContent = tickRunning ? '暂停跳动' : '恢复跳动';
+  });
+
+  /* ================= 4. Spacing Ruler & Swatches ================= */
+  const SPACES = [
+    ['2xs', 4, '图标与角标'],
+    ['xs', 8, '组内相邻元素'],
+    ['s', 10, '紧凑卡片间隙'],
+    ['m', 12, '弹窗/表单间距'],
+    ['l', 14, '卡片标准内边距'],
+    ['xl', 16, '区块之间间隙'],
+    ['2xl', 24, '页面级外边距']
+  ];
+  $('#rulerList').innerHTML = SPACES.map(([k, v, desc]) => `
+    <div class="ruler-row" title="${desc}">
+      <span style="color:var(--al-text-secondary);font-weight:500">${k}</span>
+      <div class="ruler-track">
+        <div class="ruler-bar" style="width:${(v / 24) * 100}%"></div>
+      </div>
+      <span class="al-num" style="text-align:right;color:var(--al-text-muted)">${v}</span>
+    </div>
+  `).join('');
+
+  const SWATCHES = [
+    ['主强调色', '--al-accent'],
+    ['主文字', '--al-text-primary'],
+    ['次文字', '--al-text-secondary'],
+    ['弱文字', '--al-text-muted'],
+    ['控件填充', '--al-bg-fill'],
+    ['分隔线', '--al-divider'],
+    ['卡片底色', '--al-bg-card'],
+    ['页面底色', '--al-bg-page'],
+    ['正常 · 绿', '--al-status-ok'],
+    ['提醒 · 橙', '--al-status-warn'],
+    ['警示 · 红', '--al-status-err'],
+    ['焦点光环', '--al-accent-soft']
+  ];
+  function renderSwatches() {
+    const cs = getComputedStyle(root);
+    $('#swatchGrid').innerHTML = SWATCHES.map(([name, varName]) => {
+      const val = cs.getPropertyValue(varName).trim();
+      return `
+        <button type="button" class="swatch-btn" data-copy="${val}" data-var="${varName}">
+          <span class="swatch-chip" style="background:var(${varName})"></span>
+          <span class="swatch-info">
+            <strong>${name}</strong>
+            <span>${val}</span>
+          </span>
+        </button>
+      `;
+    }).join('');
+    $$('.swatch-btn', $('#swatchGrid')).forEach(btn => {
+      btn.addEventListener('click', () => {
+        const text = `${btn.dataset.var}: ${btn.dataset.copy}`;
+        navigator.clipboard?.writeText(text).catch(() => {});
+        showToast(`已复制 ${text}`);
+      });
+    });
+  }
+
+  /* ================= 5. Physics Motion Curve Lab (Real Closed-Form Solvers) ================= */
+  function evalSpring(t, response, bounce) {
+    const zeta = 1 - bounce;
+    const wn = (2 * Math.PI) / response;
+    if (t <= 0) return 0;
+    if (zeta < 0.999) {
+      const wd = wn * Math.sqrt(1 - zeta * zeta);
+      const decay = Math.exp(-zeta * wn * t);
+      return 1 - decay * (Math.cos(wd * t) + (zeta * wn / wd) * Math.sin(wd * t));
+    }
+    // Critically damped
+    const decay = Math.exp(-wn * t);
+    return 1 - decay * (1 + wn * t);
+  }
+  const MOTIONS = [
+    {
+      id: 'kpop', name: 'kPop · 弹簧', params: '时长 0.36s · 回弹 0.38 · 阻尼比 0.62',
+      use: '弹出面板 0.92→1，峰值 1.0067', duration: 0.62, mode: 'scale',
+      fn: (t) => evalSpring(t, 0.36, 0.38)
+    },
+    {
+      id: 'ksmooth', name: 'kSmooth · 弹簧', params: '时长 0.48s · 回弹 0.23 · 阻尼比 0.77',
+      use: '状态圆环填充、滑块吸附', duration: 0.72, mode: 'slide',
+      fn: (t) => evalSpring(t, 0.48, 0.23)
+    },
+    {
+      id: 'stack', name: '堆叠 · 临界阻尼弹簧', params: '时长 0.60s · 回弹 0 · 阻尼比 1.0',
+      use: '通知/列表卡片平滑归位，零超调', duration: 0.75, mode: 'slide',
+      fn: (t) => evalSpring(t, 0.60, 0.0)
+    },
+    {
+      id: 'easeout', name: 'EaseOut · 三次缓出', params: '1 − (1 − t)³ · 320 ms',
+      use: '换页、淡入、列表依次出现', duration: 0.32, mode: 'slide',
+      fn: (t) => { const u = Math.min(1, t / 0.32); return 1 - Math.pow(1 - u, 3); }
+    },
+    {
+      id: 'easeback', name: 'EaseOutBack · 回弹缓出', params: 's = 1.5 · 260 ms',
+      use: '网格图标轻盈弹出入场', duration: 0.26, mode: 'scale',
+      fn: (t) => { const u = Math.min(1, t / 0.26); const s = 1.5; return 1 + (s + 1) * Math.pow(u - 1, 3) + s * Math.pow(u - 1, 2); }
+    },
+    {
+      id: 'approach', name: 'Approach · 指数渐近', params: '进 20/s · 出 11/s · 1 − e^(−rate·t)',
+      use: '悬停与按下底板，随时改向无跳变', duration: 0.36, mode: 'slide',
+      fn: (t) => 1 - Math.exp(-20 * t)
+    },
+    {
+      id: 'hop', name: '启动 · 一次轻跳', params: 'sin²(πt / 0.48) · 480 ms',
+      use: '应用启动/任务完成提醒，起落速度为零', duration: 0.48, mode: 'hop',
+      fn: (t) => { const u = Math.min(1, t / 0.48); return Math.pow(Math.sin(Math.PI * u), 2); }
+    }
+  ];
+
+  const motionState = {};
+  function renderMotionCards() {
+    $('#motionGrid').innerHTML = MOTIONS.map(m => {
+      const W = 260, H = 74, padX = 8, y0 = 60, y1 = 18;
+      const samples = 64;
+      const pts = [];
+      for (let i = 0; i <= samples; i++) {
+        const frac = i / samples;
+        const val = m.fn(frac * m.duration);
+        const x = padX + frac * (W - padX * 2);
+        const y = y0 - val * (y0 - y1);
+        pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+      }
+      return `
+        <button type="button" class="motion-card" data-play-motion="${m.id}">
+          <div class="motion-card-head">
+            <h3>${m.name}</h3>
+            <span class="motion-play-tag">▶ 点击播放</span>
+          </div>
+          <div class="motion-params al-num">${m.params}<br>${m.use}</div>
+          <div class="motion-svg-wrap">
+            <svg width="100%" height="100%" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+              <line x1="${padX}" y1="${y1}" x2="${W - padX}" y2="${y1}" stroke="var(--al-divider)" stroke-dasharray="3 3"/>
+              <line x1="${padX}" y1="${y0}" x2="${W - padX}" y2="${y0}" stroke="var(--al-divider)" stroke-dasharray="3 3"/>
+              <polyline fill="none" stroke="var(--al-accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${pts.join(' ')}"/>
+              <circle id="dot-${m.id}" cx="${padX}" cy="${y0}" r="4.5" fill="var(--al-accent)" stroke="var(--al-bg-card)" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <div class="motion-stage">
+            <div class="motion-actor-dot" id="actor-${m.id}"></div>
+          </div>
+        </button>
+      `;
+    }).join('');
+
+    $$('[data-play-motion]').forEach(card => {
+      card.addEventListener('click', () => playMotion(card.dataset.playMotion));
+    });
+  }
+
+  function playMotion(id) {
+    const m = MOTIONS.find(x => x.id === id);
+    if (!m) return;
+    if (motionState[id]?.raf) cancelAnimationFrame(motionState[id].raf);
+    const dot = $(`#dot-${id}`);
+    const actor = $(`#actor-${id}`);
+    const stageW = actor.parentElement.clientWidth - 46;
+    const W = 260, padX = 8, y0 = 60, y1 = 18;
+    const start = performance.now();
+
+    function frame(now) {
+      const elapsed = (now - start) / 1000;
+      const t = Math.min(elapsed, m.duration);
+      const frac = t / m.duration;
+      const val = m.fn(t);
+
+      dot.setAttribute('cx', (padX + frac * (W - padX * 2)).toFixed(1));
+      dot.setAttribute('cy', (y0 - val * (y0 - y1)).toFixed(1));
+
+      if (m.mode === 'scale') {
+        const sc = 0.55 + 0.45 * val;
+        actor.style.transform = `translateX(${(stageW * 0.45).toFixed(1)}px) scale(${sc.toFixed(4)})`;
+      } else if (m.mode === 'hop') {
+        actor.style.transform = `translate(${(stageW * 0.45).toFixed(1)}px, ${(-val * 14).toFixed(1)}px)`;
+      } else {
+        actor.style.transform = `translateX(${(val * stageW).toFixed(1)}px)`;
+      }
+
+      if (elapsed < m.duration) {
+        motionState[id] = { raf: requestAnimationFrame(frame) };
+      } else {
+        motionState[id] = null;
+      }
+    }
+    motionState[id] = { raf: requestAnimationFrame(frame) };
+  }
+  renderMotionCards();
+
+  /* Enter vs Exit Demo */
+  const popPill = $('#popDemoPill');
+  let popRaf = null;
+  function runPopDemo(isEnter) {
+    if (popRaf) cancelAnimationFrame(popRaf);
+    const start = performance.now();
+    const dur = isEnter ? 0.56 : 0.13;
+    function step(now) {
+      const t = Math.min((now - start) / 1000, dur);
+      if (isEnter) {
+        const sVal = evalSpring(t, 0.36, 0.38);
+        const scale = 0.92 + 0.08 * sVal;
+        const op = Math.min(1, t / 0.16);
+        popPill.style.transform = `scale(${scale.toFixed(4)})`;
+        popPill.style.opacity = op.toFixed(3);
+      } else {
+        const u = t / dur;
+        const ease = 1 - Math.pow(1 - u, 3);
+        const scale = 1 - 0.05 * ease;
+        const op = Math.max(0.15, 1 - ease * 0.85);
+        popPill.style.transform = `scale(${scale.toFixed(4)})`;
+        popPill.style.opacity = op.toFixed(3);
+      }
+      if (t < dur) popRaf = requestAnimationFrame(step);
+    }
+    popRaf = requestAnimationFrame(step);
+  }
+  $('#btnDemoEnter').addEventListener('click', () => runPopDemo(true));
+  $('#btnDemoExit').addEventListener('click', () => runPopDemo(false));
+
+  /* ================= 6. Interactive Components ================= */
+  $('#swOptionalMod').addEventListener('click', (e) => {
+    const btn = e.currentTarget;
+    const next = btn.getAttribute('aria-checked') !== 'true';
+    btn.setAttribute('aria-checked', String(next));
+    $('#optionalModuleRow').style.display = next ? 'flex' : 'none';
+    showToast(next ? '已恢复显示「高级渲染探针」模块' : '已关闭隐藏「高级渲染探针」模块');
+  });
+
+  // Unsaved bar demo
+  let saveFadeTimer = null;
+  $('#btnTriggerDirty').addEventListener('click', () => {
+    clearTimeout(saveFadeTimer);
+    const bar = $('#unsavedBar');
+    bar.classList.remove('is-saved');
+    $('#unsavedLabel').textContent = '未保存';
+    $('#btnRevert').style.display = '';
+    $('#btnSave').style.display = '';
+    bar.classList.add('is-visible');
+  });
+  $('#btnRevert').addEventListener('click', () => {
+    $('#unsavedBar').classList.remove('is-visible');
+    showToast('已撤销未保存修改');
+  });
+  $('#btnSave').addEventListener('click', () => {
+    const bar = $('#unsavedBar');
+    bar.classList.add('is-saved');
+    $('#unsavedLabel').textContent = '已保存';
+    $('#btnRevert').style.display = 'none';
+    $('#btnSave').style.display = 'none';
+    saveFadeTimer = setTimeout(() => bar.classList.remove('is-visible'), 1600);
+  });
+
+  // Progress demo
+  let progVal = 68;
+  $('#btnRunProg').addEventListener('click', () => {
+    progVal = progVal >= 100 ? 18 : Math.min(100, progVal + 16);
+    $('#progPct').textContent = `${progVal}%`;
+    $('#progFill').style.width = `${progVal}%`;
+    $('#progStage').textContent = progVal === 100 ? '导出完成 · 已生成 1080p 成片与剪映草稿' : `正在合成第 ${Math.ceil(progVal / 12)} 幕字幕与音效轨…`;
+  });
+
+  /* ================= 7. Five Products Roadmap ================= */
+  const ROADMAP = [
+    {
+      name: '手写白板 CloverBoard', tier: 'L1 轻量专注', color: '#0A84FF',
+      gap: '圆角散落 4–12px、间距混用 5–22px、浮层缺 kPop 动效与统一 Esc 栈。',
+      p0: ['死守零侧边栏，仅对顶部胶囊与轻浮层接入 design-tokens.css', '轻浮层统一 R24/padding 14/内 R10 同心圆角与 7 档间距', '消除 650 伪字重，补齐 kPop 进 / 125ms 出与 Esc 优先级栈'],
+      p1: ['顶部控制胶囊支持磨砂玻璃并随画布预设自动切深/浅墨水色', '补齐清晰 .al-kbd 快捷键提示面板']
+    },
+    {
+      name: '蓝四叶草录制台', tier: 'L1 浮窗 + L3 主台', color: '#0A84FF',
+      gap: '当前处于官网原型迈向桌面落地阶段，零历史样式包袱，最适合做 v2.0 首款原生样板。',
+      p0: ['录制浮窗严格走 L1：贴近摄像头居中悬浮 + 玻璃 Halo 保底 + 等宽计时器', '全键盘盲操：Space 启停、Enter 下一段、R 重录当前段、Esc 退出录制态'],
+      p1: ['管理主台走 L3 双栏分组卡片，串联 MEDA 大纲导入与 Koda 轻包装导出', 'Good Takes 分段筛选与气口静音标记时间轴']
+    },
+    {
+      name: 'Koda（绿四叶草）', tier: 'L3 重型工作台', color: '#10B981',
+      gap: '旧版深绿 #116c56 压黑字严重低对比度、.fx:hover 1.14x 暴力放大、多轮 !important 补丁。',
+      p0: ['接入 design-tokens.css（翡翠绿），深色改深墨字压亮绿、浅色改白字', '收敛卡片悬停暴力放大为 2px 微抬升 + 强调色描边，清除顶栏 !important', '全局开启 tabular-nums，对齐 56px 顶栏与 232px 左侧胶囊导航'],
+      p1: ['补齐跟随系统/浅/深色 + 经典/通透玻璃切换（默认经典面板保流畅）', '接入 ⌘K 155+ 特效库拼音首字母秒搜与低频板块隐藏开关']
+    },
+    {
+      name: 'MEDA（黑四叶草）', tier: 'L3 重型工作台', color: '#3B82F6',
+      gap: '加载 40+ 历史 CSS 与大量 !important；主色沿用叩达绿与 Koda 撞车；缺动态系统跟随。',
+      p0: ['以 design-tokens.css 统一底层 --ds-* 映射，逐步清理历史覆盖补丁', '切换主色为曜石冷静蓝与 Koda 解耦，侧栏升级 38px/R19 胶囊选中态', '统一数据表格等宽数字与 R24/R10 同心分组卡片'],
+      p1: ['顶栏/侧栏增加外观三态 + 材质切换并联动 Swift 原生窗口外观', '上线「用不上的可关掉」模块开关与 ⌘K 账号/素材拼音检索']
+    },
+    {
+      name: '个人网站 aiopc.cc.cd', tier: 'L2 展示型网站', color: '#0A84FF',
+      gap: '主体暗色锁死（未激活现有 .on-light 顶栏）、非 Hero 区多强调色混用、.nav-drop 非同心。',
+      p0: ['接入共享 design-tokens.css，非 Hero 正文与 CTA 收敛为单主强调色', '子站 koda.html / meda.html 自动按 data-brand 换肤；修正嵌套同心圆角'],
+      p1: ['复刻浮引深空 Hero + 温润浅纸阅读区（或一键浅/深切换）双段节律', '产品演示弹窗升级为浮引左右分栏玻璃模态框 + Esc 关闭']
+    }
+  ];
+  function renderRoadmap(phase) {
+    $$('[data-phase]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.phase === phase)));
+    $('#roadmapGrid').innerHTML = ROADMAP.map(p => `
+      <article class="al-card roadmap-card">
+        <div class="roadmap-head">
+          <div class="roadmap-title"><span class="roadmap-swatch" style="background:${p.color}"></span><span>${p.name}</span></div>
+          <span class="tier-badge">${p.tier}</span>
+        </div>
+        <div style="font-size:12.5px;color:var(--al-text-muted);line-height:1.5">现状差距：${p.gap}</div>
+        <ul class="roadmap-list">${p[phase].map(i => `<li>${i}</li>`).join('')}</ul>
+      </article>
+    `).join('');
+  }
+  $$('[data-phase]').forEach(b => b.addEventListener('click', () => renderRoadmap(b.dataset.phase)));
+  renderRoadmap('p0');
+
+  /* ================= Split Modal & ⌘K Command Palette (with Esc Priority Stack) ================= */
+  const SLIDES = [
+    { badge: '01 / 03 · 键盘直达', vt: '键位直达 · 不离开键盘', vd: '按 ⌘K 唤起居中玻璃面板，拼音首字母秒搜任意章节与产品，Enter 直达。', title: '浮引式左右分栏预览模态框', body: '入场采用 kPop 弹性缩放（0.92 → 1）与 160ms 淡入；关闭采用 125ms 三次缓出无回弹。支持点击遮罩、右上角关闭钮与 Esc 优先退出栈。' },
+    { badge: '02 / 03 · 玻璃保底', vt: '浅色玻璃四重可读性保底', vd: '底膜 ≥ 0.76 + 顶边 1px 高光 + 双阈值自动切深字 + 白色 35% Halo。', title: '解决跨端亮色玻璃字糊痛点', body: '无论背后是绿野壁纸还是明亮极光，玻璃卡片都必须先保住 WCAG AA ≥ 4.5:1 对比度；12.5px 以下小字自动加重一档。' },
+    { badge: '03 / 03 · 体量分级', vt: 'L1 / L2 / L3 绝不一刀切', vd: '手写白板保持 100% 干净画布，MEDA / Koda 启用完整双栏分组卡片。', title: '按复杂度克制选择骨架', body: '统一的是圆角公式、7 档间距、排版阶梯与物理动效，而不是把所有小工具都套进同一种重型框架里。' }
+  ];
+  let slideIdx = 0;
+  function renderSlide() {
+    const s = SLIDES[slideIdx];
+    $('#modalSlideBadge').textContent = s.badge;
+    $('#modalVisTitle').textContent = s.vt;
+    $('#modalVisDesc').textContent = s.vd;
+    $('#modalTitle').textContent = s.title;
+    $('#modalBody').textContent = s.body;
+    $('#modalCounter').textContent = `${slideIdx + 1} / ${SLIDES.length}`;
+  }
+  function openModal() {
+    renderSlide();
+    $('#demoModalPanel').classList.remove('is-closing');
+    $('#demoModal').classList.add('is-open');
+    $('#btnCloseModal').focus();
+  }
+  function closeModal() {
+    const modal = $('#demoModal');
+    if (!modal.classList.contains('is-open')) return;
+    $('#demoModalPanel').classList.add('is-closing');
+    setTimeout(() => modal.classList.remove('is-open'), 125);
+  }
+  $('#btnOpenModal').addEventListener('click', openModal);
+  $('#btnCloseModal').addEventListener('click', closeModal);
+  $('#demoModal').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeModal(); });
+  $('#btnModalPrev').addEventListener('click', () => { slideIdx = (slideIdx + SLIDES.length - 1) % SLIDES.length; renderSlide(); });
+  $('#btnModalNext').addEventListener('click', () => { slideIdx = (slideIdx + 1) % SLIDES.length; renderSlide(); });
+  $('#btnModalAction').addEventListener('click', () => { showToast('已复制当前规范要点'); closeModal(); });
+
+  // ⌘K Pinyin / Initial Search Palette
+  const COMMANDS = [
+    { label: '原则与 L1/L2/L3 三级体量', py: 'yz l1 l2 l3 tiliang fenji', hint: '#sec-principles', act: () => location.hash = '#sec-principles' },
+    { label: '材质：液态玻璃 vs 磨砂玻璃对比', py: 'cz bl yetai mosha glass material', hint: '#sec-material', act: () => location.hash = '#sec-material' },
+    { label: '几何：解析 G3 与同心圆角', py: 'jh g3 yj yuanjiao tongxin', hint: '#sec-geometry', act: () => location.hash = '#sec-geometry' },
+    { label: '排版与等宽数字跳动对比', py: 'pb zt sz tabular shuzi', hint: '#sec-typography', act: () => location.hash = '#sec-typography' },
+    { label: '间距刻度尺与语义色板', py: 'jj sc seban spacing color', hint: '#sec-space-color', act: () => location.hash = '#sec-space-color' },
+    { label: '物理动效曲线 SVG 实验室', py: 'dx kpop ksmooth motion spring', hint: '#sec-motion', act: () => location.hash = '#sec-motion' },
+    { label: '切换：通透玻璃 + 氛围流光', py: 'qiehuan bl lg glass aurora', hint: '外观操作', act: () => { applyMaterial('glass'); applyAurora(true); showToast('已切换为通透玻璃 + 流光'); } },
+    { label: '切换：经典实色面板（省电专注）', py: 'qiehuan jd classic', hint: '外观操作', act: () => { applyMaterial('classic'); applyAurora(false); showToast('已切换为经典实色面板'); } },
+    { label: '预览品牌色：Koda 绿四叶草', py: 'kd koda lv green', hint: '#10B981', act: () => { applyBrand('koda'); showToast('已切换为 Koda 翡翠绿'); } },
+    { label: '预览品牌色：MEDA 黑四叶草', py: 'md meda hei blue', hint: '#3B82F6', act: () => { applyBrand('meda'); showToast('已切换为 MEDA 曜石蓝'); } },
+    { label: '五产品差距诊断：手写白板 / 蓝四叶草 / 个人网站', py: 'wb baiban lyc wz roadmap luxiantu', hint: '#sec-roadmap', act: () => location.hash = '#sec-roadmap' }
+  ];
+  let palSel = 0;
+  let palFiltered = COMMANDS;
+  function renderPalette(q = '') {
+    const k = q.trim().toLowerCase();
+    palFiltered = !k ? COMMANDS : COMMANDS.filter(c => c.label.toLowerCase().includes(k) || c.py.includes(k));
+    palSel = 0;
+    $('#paletteResults').innerHTML = palFiltered.length
+      ? palFiltered.map((c, i) => `
+          <button type="button" class="palette-item ${i === 0 ? 'is-sel' : ''}" data-pal-idx="${i}">
+            <span>${c.label}</span><small>${c.hint}</small>
+          </button>
+        `).join('')
+      : `<div style="padding:20px;text-align:center;color:var(--al-text-muted);font-size:13px">没有匹配项，试试输入 cz / dx / yj / kd / md / wb</div>`;
+    $$('[data-pal-idx]').forEach(b => b.addEventListener('click', () => runPaletteIdx(Number(b.dataset.palIdx))));
+  }
+  function runPaletteIdx(i) {
+    const item = palFiltered[i];
+    if (!item) return;
+    closePalette();
+    item.act();
+  }
+  function openPalette() {
+    $('#paletteModal').classList.add('is-open');
+    $('#paletteInput').value = '';
+    renderPalette('');
+    setTimeout(() => $('#paletteInput').focus(), 20);
+  }
+  function closePalette() { $('#paletteModal').classList.remove('is-open'); }
+  $('#btnPalette').addEventListener('click', openPalette);
+  $('#paletteModal').addEventListener('click', (e) => { if (e.target === e.currentTarget) closePalette(); });
+  $('#paletteInput').addEventListener('input', (e) => renderPalette(e.target.value));
+  $('#paletteInput').addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); palSel = (palSel + 1) % Math.max(1, palFiltered.length); updatePalSel(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); palSel = (palSel - 1 + palFiltered.length) % Math.max(1, palFiltered.length); updatePalSel(); }
+    if (e.key === 'Enter') { e.preventDefault(); runPaletteIdx(palSel); }
+  });
+  function updatePalSel() {
+    $$('[data-pal-idx]').forEach((b, i) => b.classList.toggle('is-sel', i === palSel));
+  }
+
+  // Global keyboard shortcuts & Esc priority stack
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      $('#paletteModal').classList.contains('is-open') ? closePalette() : openPalette();
+      return;
+    }
+    if (e.key === 'Escape') {
+      if ($('#paletteModal').classList.contains('is-open')) { closePalette(); return; }
+      if ($('#demoModal').classList.contains('is-open')) { closeModal(); return; }
+    }
+  });
+
+  syncThemeControls();
+})();
+</script>
+</body>
+</html>
