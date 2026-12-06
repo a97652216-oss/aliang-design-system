@@ -1330,6 +1330,10 @@ body { background:radial-gradient(ellipse at 14% 16%,var(--al-aurora-a,rgba(142,
           <span class="al-badge" style="--badge-color:#8470cf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="10" rx="5"/><circle cx="16" cy="12" r="3"/></svg></span>
           <span>组件与快捷交互</span>
         </a>
+        <a class="nav-item" href="#sec-flows">
+          <span class="al-badge" style="--badge-color:#007AFF" aria-hidden="true"><svg viewBox="0 0 512 512" fill="currentColor"><path d="M336 256c-44.2 0-80-35.8-80-80s35.8-80 80-80 80 35.8 80 80-35.8 80-80 80zm-176 32c-35.3 0-64-28.7-64-64s28.7-64 64-64 64 28.7 64 64-28.7 64-64 64zm176 16c66.3 0 120 40.3 120 90v26H216v-26c0-49.7 53.7-90 120-90zm-176 32c19.4 0 37.4 4.8 52.3 13-11.4 16.5-18.3 36.2-18.3 57v14H64v-22c0-34.2 43-62 96-62z"/></svg></span>
+          <span>账号与转化流程</span>
+        </a>
         <a class="nav-item" href="#sec-roadmap">
           <span class="al-badge" style="--badge-color:#527bbe" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
           <span>六产品改造路线</span>
@@ -1883,6 +1887,142 @@ body { background:radial-gradient(ellipse at 14% 16%,var(--al-aurora-a,rgba(142,
           </div>
         </section>
 
+        <!-- §10 Account, Onboarding, Paywall, Sharing & Activation Flows -->
+        <section class="ds-section" id="sec-flows">
+          <div class="ds-section-head-row">
+            <div class="ds-section-head">
+              <h2>§10 账号、引导、付费墙、分享与激活码样板</h2>
+              <p>商业软件（Koda/MEDA/Noda）必遵；手写白板、蓝四叶草、HTML 等免费开源工具豁免付费墙与激活码。点击下方卡片可直接交互体验。</p>
+            </div>
+            <div class="seg" role="group" aria-label="流程样板切换">
+              <button type="button" data-flow-tab="login" aria-pressed="true">账号登录</button>
+              <button type="button" data-flow-tab="onboard" aria-pressed="false">首次引导</button>
+              <button type="button" data-flow-tab="paywall" aria-pressed="false">付费墙</button>
+              <button type="button" data-flow-tab="share" aria-pressed="false">分享奖励</button>
+              <button type="button" data-flow-tab="redeem" aria-pressed="false">激活码</button>
+            </div>
+          </div>
+
+          <div class="al-card" id="flowDemoStage" style="padding:24px">
+            <div data-flow-panel="login" style="display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:24px;align-items:start">
+              <div style="padding:20px;border-radius:18px;background:var(--al-bg-sunk);border:1px solid var(--al-border-hairline)">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                  <strong style="font-size:18px">登录 Koda</strong>
+                  <span style="font-size:12px;color:var(--al-text-muted)">先试用，云同步再登录</span>
+                </div>
+                <div class="seg" style="margin-bottom:12px"><button type="button" aria-pressed="true" onclick="this.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));this.setAttribute('aria-pressed','true');document.getElementById('flowLoginSms').style.display='block';document.getElementById('flowLoginMail').style.display='none'">手机号验证码</button><button type="button" aria-pressed="false" onclick="this.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));this.setAttribute('aria-pressed','true');document.getElementById('flowLoginSms').style.display='none';document.getElementById('flowLoginMail').style.display='block'">邮箱密码</button></div>
+                <div id="flowLoginSms">
+                  <input type="text" placeholder="请输入 11 位手机号" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--al-border-hairline);background:var(--al-bg-card);color:var(--al-text-primary);margin-bottom:10px">
+                  <div style="display:flex;gap:8px;margin-bottom:12px">
+                    <input type="text" placeholder="6 位验证码" class="al-num" style="flex:1;padding:10px 12px;border-radius:10px;border:1px solid var(--al-border-hairline);background:var(--al-bg-card);color:var(--al-text-primary)">
+                    <button type="button" class="al-ghost al-num" id="btnSendCode" onclick="let s=60,b=this;b.disabled=true;b.textContent=s+'s 后重发';let t=setInterval(()=>{s--;if(s<=0){clearInterval(t);b.disabled=false;b.textContent='获取验证码'}else{b.textContent=s+'s 后重发'}},1000)">获取验证码</button>
+                  </div>
+                </div>
+                <div id="flowLoginMail" style="display:none">
+                  <input type="email" placeholder="邮箱地址" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--al-border-hairline);background:var(--al-bg-card);color:var(--al-text-primary);margin-bottom:10px">
+                  <input type="password" placeholder="密码（点击右侧可切换明文）" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--al-border-hairline);background:var(--al-bg-card);color:var(--al-text-primary);margin-bottom:12px">
+                </div>
+                <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--al-text-secondary);margin-bottom:14px"><input type="checkbox"> 我已阅读并同意用户协议与隐私政策（默认不勾选）</label>
+                <button type="button" class="al-btn primary" style="width:100%" onclick="showToast('登录成功，正在同步账号权益')">登录并继续</button>
+                <div style="display:flex;gap:8px;margin-top:10px">
+                  <button type="button" class="al-ghost" style="flex:1;font-size:12px" onclick="showToast('拉起微信扫码授权')">微信登录</button>
+                  <button type="button" class="al-ghost" style="flex:1;font-size:12px" onclick="showToast('拉起 Sign in with Apple')">Apple 登录</button>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--al-text-secondary)">
+                <strong style="font-size:14.5px;color:var(--al-text-primary)">§10.1 账号登录硬约束</strong>
+                <div>• <strong>先试用后登录</strong>：允许先试用核心功能，云同步、导出或付费时再弹出登录窗。</div>
+                <div>• <strong>主辅清晰</strong>：手机号 + 60s 倒计时验证码为主，邮箱密码为辅，第三方按钮不超过 4 个平级堆叠。</div>
+                <div>• <strong>防枚举与安全</strong>：验证码错误统一提示「账号或验证码有误」，密码默认密文且不默认勾选协议。</div>
+              </div>
+            </div>
+
+            <div data-flow-panel="onboard" style="display:none;grid-template-columns:minmax(0,380px) 1fr;gap:24px;align-items:start">
+              <div style="padding:20px;border-radius:18px;background:var(--al-bg-sunk);border:1px solid var(--al-border-hairline)">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                  <span class="al-num" style="font-size:12px;color:var(--al-accent)" id="obStepBadge">步骤 1 / 3</span>
+                  <button type="button" class="al-ghost" style="padding:4px 10px;font-size:12px" onclick="showToast('已跳过引导，可在设置中心随时重看')">跳过</button>
+                </div>
+                <strong style="font-size:17px;display:block;margin-bottom:6px" id="obTitle">选一个顺手的默认主题</strong>
+                <p style="font-size:13px;color:var(--al-text-secondary);margin:0 0 14px" id="obDesc">默认开启深色 Obsidian Dark，随时可在设置里切换浅色或 8 套配色风格。</p>
+                <div style="display:flex;gap:8px">
+                  <button type="button" class="al-btn primary" style="flex:1" id="obNext" onclick="window._obStep=((window._obStep||1)%3)+1;const s={1:['选一个顺手的默认主题','默认开启深色 Obsidian Dark，随时可在设置里切换浅色或 8 套配色风格。','继续'],2:['选择你的常用保存目录','导入素材与导出成片优先保存在本地，不联网也可使用。','继续'],3:['准备就绪，开始第一次创作','所有低频功能均可在设置中按需关闭，保持界面安静。','开始使用']}[window._obStep];document.getElementById('obStepBadge').textContent='步骤 '+window._obStep+' / 3';document.getElementById('obTitle').textContent=s[0];document.getElementById('obDesc').textContent=s[1];this.textContent=s[2]">继续</button>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--al-text-secondary)">
+                <strong style="font-size:14.5px;color:var(--al-text-primary)">§10.2 首次引导硬约束</strong>
+                <div>• <strong>短且可跳过</strong>：总步数 ≤ 3 屏，每屏只讲 1 个用户收益，随时可点「跳过」进主工作台。</div>
+                <div>• <strong>权限按需申请</strong>：严禁启动时连环弹系统权限，用到麦克风/录屏/文件夹时再弹说明页。</div>
+                <div>• <strong>设置可回访</strong>：引导中选过的配置（如主题、保存路径）与设置中心同源实时保存。</div>
+              </div>
+            </div>
+
+            <div data-flow-panel="paywall" style="display:none;grid-template-columns:minmax(0,400px) 1fr;gap:24px;align-items:start">
+              <div style="padding:20px;border-radius:18px;background:var(--al-bg-sunk);border:1px solid var(--al-border-hairline)">
+                <strong style="font-size:17px;display:block">解锁全部 AI 创作与云端同步</strong>
+                <span style="font-size:12.5px;color:var(--al-text-secondary)">已体验核心工作流 · 随时可在设置中取消续费</span>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0">
+                  <button type="button" class="al-choice" aria-pressed="false" onclick="this.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));this.setAttribute('aria-pressed','true')"><strong>月度会员</strong><small class="al-num">¥29 / 月</small></button>
+                  <button type="button" class="al-choice" aria-pressed="true" onclick="this.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));this.setAttribute('aria-pressed','true')"><strong>年度会员（省 35%）</strong><small class="al-num">¥228 / 年</small></button>
+                </div>
+                <ul style="margin:0 0 14px;padding-left:18px;font-size:12.5px;color:var(--al-text-secondary);line-height:1.7">
+                  <li>全量口播/图文/长视频切短无水印导出</li>
+                  <li>多设备云同步与优先队列算力</li>
+                </ul>
+                <button type="button" class="al-btn primary" style="width:100%" onclick="showToast('拉起官网收银台（商店版走 Apple IAP）')">确认订阅</button>
+                <div style="display:flex;justify-content:center;gap:14px;margin-top:10px;font-size:11.5px;color:var(--al-text-muted)">
+                  <a href="javascript:void(0)" onclick="showToast('正在核验历史购买记录')" style="color:inherit">恢复购买</a>
+                  <span>·</span>
+                  <span>付费协议</span>
+                  <span>·</span>
+                  <span>自动续费规则</span>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--al-text-secondary)">
+                <strong style="font-size:14.5px;color:var(--al-text-primary)">§10.3 付费墙与订阅准则（结合 stringers.io/flows）</strong>
+                <div>• <strong>先价值后出墙</strong>：禁止一打开就无预览硬拦截；先让用户跑通核心体验再引导升级。</div>
+                <div>• <strong>价格与取消透明</strong>：写清计价周期、应付金额（等宽数字）、到期续费规则与取消路径。</div>
+                <div>• <strong>开源工具豁免</strong>：手写白板、蓝四叶草、HTML 永久免费开源，严禁加任何付费墙。</div>
+              </div>
+            </div>
+
+            <div data-flow-panel="share" style="display:none;grid-template-columns:minmax(0,380px) 1fr;gap:24px;align-items:start">
+              <div style="padding:20px;border-radius:18px;background:var(--al-bg-sunk);border:1px solid var(--al-border-hairline)">
+                <strong style="font-size:17px;display:block;margin-bottom:6px">邀请好友，得会员时长</strong>
+                <p style="font-size:12.5px;color:var(--al-text-secondary);margin:0 0 12px">好友通过你的链接注册并<strong>首次付费成功</strong>后，你立即获得 <strong class="al-num">7 天</strong> 会员时长，自动接在当前到期日之后延长。</p>
+                <div style="padding:10px 12px;border-radius:10px;background:var(--al-bg-card);border:1px solid var(--al-border-hairline);font-size:12px;color:var(--al-text-secondary);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center">
+                  <span class="al-num">https://aiopc.cc.cd/i/ALIANG7</span>
+                  <button type="button" class="al-btn primary" style="min-height:28px;padding:0 12px;font-size:12px" onclick="showToast('邀请链接已复制')">复制链接</button>
+                </div>
+                <div style="font-size:12px;color:var(--al-text-muted)">每月最多可获 <span class="al-num">30 天</span> · 同设备/自邀不计入</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--al-text-secondary)">
+                <strong style="font-size:14.5px;color:var(--al-text-primary)">§10.4 分享奖励硬规则（2026-12-06 阿良拍板）</strong>
+                <div>• <strong>成功标准</strong>：以被邀请人「首次付费成功」为准到账（防刷羊毛）。</div>
+                <div>• <strong>叠加顺序</strong>：奖励时长自动接在当前会员到期日之后延长。</div>
+                <div>• <strong>七项必显</strong>：谁能领、成功条件、加几天、何时到账、上限、叠加规则、无效情形全用大白话展示。</div>
+              </div>
+            </div>
+
+            <div data-flow-panel="redeem" style="display:none;grid-template-columns:minmax(0,380px) 1fr;gap:24px;align-items:start">
+              <div style="padding:20px;border-radius:18px;background:var(--al-bg-sunk);border:1px solid var(--al-border-hairline)">
+                <strong style="font-size:17px;display:block;margin-bottom:6px">兑换激活码</strong>
+                <p style="font-size:12.5px;color:var(--al-text-secondary);margin:0 0 12px">请输入 16 位激活码（自动去除空格并转大写）</p>
+                <div style="display:flex;gap:8px;margin-bottom:10px">
+                  <input type="text" id="redeemInput" value="ALDS-2026-KODA-9988" class="al-num" style="flex:1;padding:10px 12px;border-radius:10px;border:1px solid var(--al-border-hairline);background:var(--al-bg-card);color:var(--al-text-primary);text-transform:uppercase">
+                  <button type="button" class="al-btn primary" onclick="const v=document.getElementById('redeemInput').value.replace(/\s+/g,'').toUpperCase();showToast(v.length>=12?'兑换成功：已延长 30 天会员（至 2027-01-05）':'激活码格式不正确')">兑换</button>
+                </div>
+                <div style="font-size:12px;color:var(--al-text-muted)">一码一用 · 兑换后绑定当前账号 · 不可转赠</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--al-text-secondary)">
+                <strong style="font-size:14.5px;color:var(--al-text-primary)">§10.7 激活码兑换硬约束</strong>
+                <div>• <strong>统一入口</strong>：放在「设置 → 订阅与激活 → 兑换激活码」，官网发码附一键直达链接。</div>
+                <div>• <strong>6 种结果态齐全</strong>：成功（含新到期日）、无效、已使用、已过期、已绑他号、网络失败。</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- §7 Five Products Gap Analysis & Roadmap -->
         <section class="ds-section" id="sec-roadmap">
           <div class="ds-section-head-row">
@@ -2075,6 +2215,14 @@ body { background:radial-gradient(ellipse at 14% 16%,var(--al-aurora-a,rgba(142,
     renderSwatches();
   }
   $$('[data-set-preset]').forEach(b => b.addEventListener('click', () => applyPreset(b.dataset.setPreset || '')));
+  $$('[data-flow-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const k = btn.dataset.flowTab;
+      $$('[data-flow-tab]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.flowTab === k)));
+      $$('[data-flow-panel]').forEach(p => { p.style.display = p.dataset.flowPanel === k ? 'grid' : 'none'; });
+    });
+  });
+
   const osModeInit = navigator.platform && navigator.platform.toLowerCase().includes('win') ? 'windows' : 'mac';
   function applyOS(os) {
     root.setAttribute('data-os', os);
